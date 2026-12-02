@@ -224,8 +224,6 @@ union GrantSequences, OrphanChains
 
 ### The lines that do the work
 
-![Act I — The Grant and What Followed](/assets/img/LostInParaphrase/ActI-Export.png)
-
 `DirectoryDBTransferGranted` is the anchor, and outside of replication work it's the rarest signal in the query. How rare depends on how often your directory replicates, which is why check two below matters. That isn't a design choice of mine. It's Rapid7's guidance, read as written: the sequence matters, and the connection and the login don't on their own. The briefs, working from contexts that said otherwise, anchored on the connection and the login and tried to filter normal traffic out with baselines and allowlists. Even `DBTransferGrantAlone` at severity 3 deserves a phone call to whoever owns vCenter: either expected administrative activity was under way, or someone may have obtained access to the database that holds the signing key.
 
 **The names claim only what the line shows.** A grant isn't a completed transfer. A write to the SSH settings could be turning SSH *off*, and the request may have failed. A sudo command line isn't proof the shell ran. So the signals are named for the log line (`...Granted`, `...WriteRequested`, `...SettingsWrite`, `...CommandObserved`), and the verdicts are named for the sequence of lines, not for the outcome. The sequence is what Rapid7 says carries the weight.
@@ -483,8 +481,6 @@ Hits
 
 ### The lines that do the work
 
-![Act II — Reading the Result Code](/assets/img/LostInParaphrase/ActII-Codes.png)
-
 `PostPrimaryAuthInterrupt` is the fix, and its name is deliberately narrower than the claim it replaces. Those eight codes moved out of the "failure" bucket because each one is written after the primary-authentication stage. That's true for 53003 by documentation, because Conditional Access is enforced after first-factor authentication completes, and for the MFA codes by what they require. What the codes *don't* say is which method satisfied that stage, so the bucket name doesn't claim a password.
 
 **`PasswordSteps` is where the password claim is earned.** `AuthenticationDetails` lists each authentication step with its method and whether it succeeded. A `PostPrimaryAuthInterrupt` row with a successful `Password` step is the row both briefs filed under failures: a sprayed account whose password just worked, stopped only by whatever came next. That's `SprayedThenPasswordVerifiedThenInterrupted`, at severity 1 alongside an outright success, because the response is the same: reset the password and revoke sessions. A row *without* a verified password step stays at `SprayedThenAuthControlInterrupted`, severity 3. It still crossed primary authentication from a new origin during a spray, which is worth a look, but the query doesn't claim more than the log does.
@@ -558,8 +554,6 @@ Check one is this act on your own data. In most tenants, the top of the list isn
 <br/>
 
 ## 🎖 Honorable Mention: Three Port Numbers Rapid7 Never Published
-
-![Honorable Mention — Three Port Numbers](/assets/img/LostInParaphrase/HonorableMention.png)
 
 CVE-2026-123903 arrived on Sunday: a second authentication bypass in the same directory service, this time reachable over LDAP. [Rapid7's post](https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter) says a public proof of concept exists and that Rapid7 validated it. There were no public reports of in-the-wild exploitation, and the post describes no log artifacts. Sunday D1's context paraphrases it like this:
 
@@ -808,10 +802,6 @@ The pattern behind them is this edition's argument applied to itself: a claim is
 <br/>
 
 This kind of detection content is published _daily_: fresh threat intel turned straight into detection candidates, so you spend your time validating, tuning, and shipping instead of reading and re-deriving. That's the whole point of the **[Daily Detection Engineering Brief at DevSecOpsDadAttack.com](https://devsecopsdadattack.com/detectionengineering/)**.
-
-<br/>
-
-![Detect! (Check the Source)](/assets/img/LostInParaphrase/Closer.png)
 
 <br/>
 
