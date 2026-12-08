@@ -21,7 +21,7 @@ The short version: the Daily Detection Engineering Brief pipeline is shutting do
 
 ## 🥇 Act I: A Pipeline Built From Spare Parts
 
-DevSecOpsDadAttack started as a fun experiment in typical DevSecOpsDad fashion: old hardware I had lying around, an n8n instance, and a question. *How much of a threat intel analyst's morning could a pipeline do on its own?*
+DevSecOpsDadAttack started as a fun experiment in typical DevSecOpsDad fashion: old hardware I had lying around, an n8n instance, and a question. *[How much of a threat intel analyst's morning could a pipeline do on its own?](https://www.hanley.cloud/2026-04-28-From-RSS-Noise-to-CISO-Signal-Automating-Cyber-Threat-Intelligence-That-Actually-Matters/)* 
 
 The first version just read the news. It pulled threat reports, summarized them, and published a daily Threat Intelligence Brief. Then it took the obvious next step: if it can summarize an attack, it can propose a detection for it. By the time DevSecOpsDadAttack.com went live on May 26, 2026, it published both briefs every day. The Detection Engineering Brief turned fresh threat intel into detection candidates: KQL for Sentinel and Defender XDR, ATT&CK mappings, telemetry requirements, triage notes, and a readiness call.
 
