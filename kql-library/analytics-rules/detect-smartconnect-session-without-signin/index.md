@@ -47,7 +47,7 @@ js:
     <a class="kql-lib-tag kql-lib-tag-deepdive" href="{{ '/kql-library/tag/deep-dive/' | relative_url }}"><i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive</a>
 </div>
 <div class="kql-lib-query-actions">
-  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn_t-Bark/" target="_blank" rel="noopener">
+  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn%27t-Bark/" target="_blank" rel="noopener">
     <i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive
   </a>
   <button type="button" class="kql-lib-copy-btn" data-copy-target="kql-code-detect-smartconnect-session-without-signin">
@@ -65,7 +65,7 @@ js:
 // Detects Microsoft SmartConnect (CVE-2026-55040) sessions that lack a corresponding sign-in event
 // — the classic absence-detection pattern applied to the SmartConnect auth-bypass. Uses windowed
 // leftouter + countif for reliable time-bounded absence.
-// Source: KQL Detection of the Week: The Dog That Didn't Bark (2026-07-20) — https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn_t-Bark/
+// Source: KQL Detection of the Week: The Dog That Didn't Bark (2026-07-20) — https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn%27t-Bark/
 // Tactics: Defense Evasion, Initial Access
 // Techniques: T1550, T1078.004
 // Platforms: Microsoft 365, SharePoint

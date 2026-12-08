@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "AuditLogs"
-subtitle: "Data Source — 4 queries"
+subtitle: "Data Source — 7 queries"
 permalink: /kql-library/tag/auditlogs/
 ---
 
@@ -10,11 +10,32 @@ permalink: /kql-library/tag/auditlogs/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Data Source</p>
   <h2>AuditLogs</h2>
-  <p>4 queries tagged with this data source.
+  <p>7 queries tagged with this data source.
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Identity Attack Chain Risky Signin To Persistence</span>
+    </a>
+    <p class="kql-lib-query-desc">Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-service-principal-new-location-and-graph-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Service Principal New Location And Graph Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-bulk-account-creation-then-credential-issuance/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Bulk Account Creation Then Credential Issuance</span>
+    </a>
+    <p class="kql-lib-query-desc">LLM credential farming: bulk account creation from one source followed quickly by API key or credential issuance on the new accounts, covering both same-actor and handoff paths.</p>
+  </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-credential-compromise-signin-audit-alert-three-table/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>

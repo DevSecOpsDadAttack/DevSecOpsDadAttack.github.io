@@ -1,0 +1,25 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// NGINX worker_connections exhaustion warnings as the lead, with worker exits in the same window as
+// context — not crash signatures alone.
+// Source: KQL Detection of the Week: Lost in Paraphrase (2026-12-01) — https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// Tactics: Initial Access
+// Techniques: T1190
+// Platforms: Linux
+// Data: Syslog
+
+Syslog
+| where TimeGenerated >= ago(1d)
+| where ProcessName has "nginx" or SyslogMessage has "nginx"
+| extend Signal = case(
+      SyslogMessage has "worker_connections are not enough",  "ConnectionDrainWarning",
+      SyslogMessage has_any ("exited on signal", "segfault"), "WorkerExit",
+                                                              "")
+| where isnotempty(Signal)
+| summarize
+    DrainWarnings = countif(Signal == "ConnectionDrainWarning"),
+    WorkerExits   = countif(Signal == "WorkerExit"),
+    Samples       = make_set(SyslogMessage, 5)
+  by HostName, Window = bin(TimeGenerated, 10m)
+// The warning is the lead. An exit next to it is context, not proof.
+| where DrainWarnings > 0
+| order by WorkerExits desc, DrainWarnings desc

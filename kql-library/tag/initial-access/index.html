@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Initial Access"
-subtitle: "MITRE ATT&amp;CK Tactic — 19 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 29 queries"
 permalink: /kql-library/tag/initial-access/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/initial-access/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Initial Access</h2>
-  <p>19 queries tagged with this tactic.
+  <p>29 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0001/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -31,11 +31,32 @@ permalink: /kql-library/tag/initial-access/
     <p class="kql-lib-query-desc">Next.js middleware authorization-bypass pattern — successful requests to authenticated routes without going through the expected auth path.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-password-spray-then-primary-auth-success/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Password Spray Then Primary Auth Success</span>
+    </a>
+    <p class="kql-lib-query-desc">Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-peoplesoft-process-spawning-unexpected-shell/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
       <span class="kql-lib-query-title">Detect Peoplesoft Process Spawning Unexpected Shell</span>
     </a>
     <p class="kql-lib-query-desc">Oracle PeopleSoft server processes (psadmin, psappsrv, java) spawning cmd, bash, whoami, curl, or net — post-exploitation shape of a PeopleSoft RCE.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-service-principal-new-location-and-graph-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Service Principal New Location And Graph Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Sharepoint Server Exploit Request Then Host Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-smartconnect-session-without-signin/' | relative_url }}">
@@ -50,6 +71,13 @@ permalink: /kql-library/tag/initial-access/
       <span class="kql-lib-query-title">Detect Successful Login Following Distributed Ssh Brute Force</span>
     </a>
     <p class="kql-lib-query-desc">Successful SSH login against a host that just weathered a distributed brute-force campaign. Pair with the Act-I hunt to know if the lightning hit anything.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Vcenter Auth Bypass Appliance Log Chain</span>
+    </a>
+    <p class="kql-lib-query-desc">vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-vpn-session-without-prior-authentication/' | relative_url }}">
@@ -94,6 +122,13 @@ permalink: /kql-library/tag/initial-access/
     <p class="kql-lib-query-desc">Users who clicked links in messages that landed in the Junk folder — a strong "who needs training" signal.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-cisco-ios-xe-webui-implant-sequence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Cisco Ios Xe Webui Implant Sequence</span>
+    </a>
+    <p class="kql-lib-query-desc">Cisco IOS XE web UI implant stages from device syslog: privilege configuration, web UI login, and an unexpected file installed through the web UI.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-cloud-storage-bucket-lookalike-references/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Cloud Storage Bucket Lookalike References</span>
@@ -101,11 +136,25 @@ permalink: /kql-library/tag/initial-access/
     <p class="kql-lib-query-desc">References to cloud storage buckets whose names are lookalikes of your real ones — homoglyphs, dashes-for-underscores, plausibly-typosquatted variants.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-compromised-python-package-and-pth-startup-hook/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Compromised Python Package And Pth Startup Hook</span>
+    </a>
+    <p class="kql-lib-query-desc">Known-bad LiteLLM releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-credential-compromise-signin-audit-alert-three-table/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Credential Compromise Signin Audit Alert Three Table</span>
     </a>
     <p class="kql-lib-query-desc">Three-table credential-compromise chain: joins risky sign-ins, audit follow-up, and downstream SecurityAlert on the same user.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nginx-worker-connections-warning-with-worker-exits/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Nginx Worker Connections Warning With Worker Exits</span>
+    </a>
+    <p class="kql-lib-query-desc">NGINX worker_connections exhaustion warnings as the lead, with worker exits in the same window as context — not crash signatures alone.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-npm-postinstall-config-modification-no-user-context/' | relative_url }}">
@@ -122,11 +171,32 @@ permalink: /kql-library/tag/initial-access/
     <p class="kql-lib-query-desc">npm supply-chain worms where the payload runs two process generations down — 'sins of the grandfather' shape. Traces npm → sh -c → curl.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-arm-token-from-new-ip/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Service Principal Arm Token From New IP</span>
+    </a>
+    <p class="kql-lib-query-desc">Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-teams-phishing-then-suspicious-login-correlation/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Teams Phishing Then Suspicious Login Correlation</span>
     </a>
     <p class="kql-lib-query-desc">Teams phishing messages correlated with subsequent suspicious sign-ins for the same recipient — deals with ExternalAccess not being populated by falling back to sender-domain-outside-org.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-vcenter-directory-service-traffic-from-unexpected-networks/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Vcenter Directory Service Traffic From Unexpected Networks</span>
+    </a>
+    <p class="kql-lib-query-desc">Traffic to vCenter's directory service (vmdir) ports from networks that aren't supposed to reach it, using the appliance documentation's ports.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-zimbra-cross-mailbox-impersonation/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Zimbra Cross Mailbox Impersonation</span>
+    </a>
+    <p class="kql-lib-query-desc">Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). Relies on aname= being logged; confirm in a lab first.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/whos-logging-in-and-when/' | relative_url }}">

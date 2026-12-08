@@ -1,0 +1,33 @@
+---
+layout: page
+title: "T1219"
+subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+permalink: /kql-library/tag/t1219/
+---
+
+<p class="kql-lib-crumbs"><a href="{{ '/kql-library/' | relative_url }}">&larr; All KQL categories</a></p>
+
+<section class="attack-home-intro attack-home-intro-lib">
+  <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
+  <h2>T1219</h2>
+  <p>2 queries tagged with this technique.
+  <br><a href="https://attack.mitre.org/techniques/T1219/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
+  </p>
+</section>
+
+<ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nodejs-spawned-by-remote-access-tool/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Nodejs Spawned By Remote Access Tool</span>
+    </a>
+    <p class="kql-lib-query-desc">Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-screenconnect-client-to-unsanctioned-relay/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Screenconnect Client To Unsanctioned Relay</span>
+    </a>
+    <p class="kql-lib-query-desc">ScreenConnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name.</p>
+  </li>
+</ul>

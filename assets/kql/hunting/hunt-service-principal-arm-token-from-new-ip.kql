@@ -1,0 +1,42 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the
+// prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.
+// Source: KQL Detection of the Week: The Activity Log Is Not the Activity (2026-10-06) — https://devsecopsdadattack.com/2026-10-06-KQL-Detection-of-the-Week-The-Activity-Log-Is-Not-The-Activity/
+// Tactics: Initial Access, Persistence
+// Techniques: T1078.004
+// Actors: Storm-3168
+// Platforms: Azure, Azure AD
+// Data: AADServicePrincipalSignInLogs
+
+// Service principals obtaining ARM tokens from an IP not seen
+// for that app in the prior 30 days. Requires the
+// AADServicePrincipalSignInLogs diagnostic category.
+let lookback = 1d;
+let ArmResourceId = "797f4846-ba00-4fd7-ba43-dac1f8f63013"; // Azure Resource Manager
+let Recent =
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated >= ago(lookback)
+    | where ResourceIdentity == ArmResourceId
+    // tostring() works whether ResultType is typed as int or
+    // string in your workspace — don't bet on the representation.
+    | where tostring(ResultType) in ("0", "Success")
+    | summarize
+        TokenIssuances = count(),
+        IPs            = make_set(IPAddress, 20),
+        FirstToken     = min(TimeGenerated),
+        LastToken      = max(TimeGenerated)
+      by AppId, ServicePrincipalName;
+let Baseline =
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated between (ago(30d) .. ago(lookback))
+    | where ResourceIdentity == ArmResourceId
+    | where tostring(ResultType) in ("0", "Success")
+    | summarize BaselineIPs = make_set(IPAddress, 200) by AppId;
+Recent
+| join kind=leftouter Baseline on AppId
+| extend NewIPs = set_difference(IPs, coalesce(BaselineIPs, dynamic([])))
+| where array_length(NewIPs) > 0
+| extend NeverSeenBefore = isnull(BaselineIPs)
+| project FirstToken, LastToken, ServicePrincipalName, AppId,
+          TokenIssuances, NewIPs, NeverSeenBefore
+| order by FirstToken desc

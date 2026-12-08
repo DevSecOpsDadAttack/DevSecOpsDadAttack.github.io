@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "EmailEvents"
-subtitle: "Data Source — 6 queries"
+subtitle: "Data Source — 7 queries"
 permalink: /kql-library/tag/emailevents/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/emailevents/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Data Source</p>
   <h2>EmailEvents</h2>
-  <p>6 queries tagged with this data source.
+  <p>7 queries tagged with this data source.
   </p>
 </section>
 
@@ -21,6 +21,13 @@ permalink: /kql-library/tag/emailevents/
       <span class="kql-lib-query-title">External Email Accounts Synced To Outlook Sending Attachments</span>
     </a>
     <p class="kql-lib-query-desc">Employees using Outlook on corporate machines to send email via third-party SMTP servers, with attachments — a common data-exfiltration pattern.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/email-and-phishing/hunt-brand-spoofing-header-from-vs-envelope-sender/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Email &amp; Phishing</span>
+      <span class="kql-lib-query-title">Hunt Brand Spoofing Header From Vs Envelope Sender</span>
+    </a>
+    <p class="kql-lib-query-desc">Brand spoofing where the sender the user sees (header From, P2) names a protected brand but the authenticated envelope sender (P1) doesn't.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/email-and-phishing/top-blocked-malware-email-events/' | relative_url }}">

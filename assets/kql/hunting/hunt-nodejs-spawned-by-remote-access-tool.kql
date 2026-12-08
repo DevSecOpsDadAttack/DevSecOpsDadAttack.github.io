@@ -1,0 +1,88 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Node.js started under a remote-access tool parent, followed to its outbound connections by process
+// instance (DeviceId + ProcessUniqueId), not by DeviceName alone.
+// Source: KQL Detection of the Week: The Character Is Not the Payload (2026-09-08) — https://devsecopsdadattack.com/2026-09-08-KQL-Detection-of-the-Week-The-Character-Is-Not-The-Payload/
+// Tactics: Command and Control, Execution
+// Techniques: T1219, T1059
+// Platforms: Windows
+// Data: DeviceProcessEvents, DeviceNetworkEvents
+
+let lookback = 1d;
+let networkWindow = 5min;
+let RemoteAccessParents = dynamic([
+    "quickassist.exe", "msra.exe", "anydesk.exe", "teamviewer.exe",
+    "screenconnect.exe", "rustdesk.exe", "atera_agent.exe", "splashtop.exe"
+]);
+// ============================================================
+// STEP 1: NODE STARTED UNDER A REMOTE-ACCESS PARENT.
+//
+// in~ is the exact-membership operator. has_any would match
+// on file names that CONTAIN those tokens as terms, which is
+// the operator error the source query inherited from Sunday
+// last week. Same fix, one act later.
+//
+// ProcessUniqueId is the join key — a stable per-instance
+// identifier (the Windows Process Start Key), not a PID that
+// gets recycled and whose type varies by table/schema version.
+// Filtering it non-empty here drops the rare rows where an
+// older sensor version hasn't populated it; see the fallback
+// note below for those.
+// ============================================================
+let NodeStarts =
+    DeviceProcessEvents
+    | where Timestamp >= ago(lookback)
+    | where FileName =~ "node.exe"
+    | where InitiatingProcessFileName in~ (RemoteAccessParents)
+    | where isnotempty(ProcessUniqueId)
+    | project
+        NodeStartTime          = Timestamp,
+        DeviceId, DeviceName, AccountName,
+        NodeProcessId          = ProcessId,
+        NodeProcessUniqueId    = ProcessUniqueId,
+        NodeCommandLine        = ProcessCommandLine,
+        NodeFolderPath         = FolderPath,
+        NodeSHA256             = SHA256,
+        RemoteAccessParent     = InitiatingProcessFileName,
+        RemoteAccessParentPid  = InitiatingProcessId;
+// ============================================================
+// STEP 2: OUTBOUND CONNECTIONS FROM THAT SAME NODE INSTANCE.
+//
+// THE FIX: join on DeviceId AND ProcessUniqueId, not on
+// DeviceName alone and not on a recast PID. Matching
+// InitiatingProcessUniqueId asserts THIS node.exe made the
+// connection, not SOME node.exe within a five-minute window —
+// and it does so without the tolong()/coalesce dance the
+// source query needed to paper over PID type differences.
+// ============================================================
+let NodeConnections =
+    DeviceNetworkEvents
+    | where Timestamp >= ago(lookback)
+    | where ActionType == "ConnectionSuccess"
+    | where InitiatingProcessFileName =~ "node.exe"
+    | where isnotempty(InitiatingProcessUniqueId)
+    | where not(ipv4_is_private(RemoteIP)) and isnotempty(RemoteIP)
+    | project
+        ConnTime = Timestamp,
+        DeviceId, RemoteIP, RemoteUrl, RemotePort,
+        NodeProcessUniqueId = InitiatingProcessUniqueId;
+NodeStarts
+| join kind=inner NodeConnections on DeviceId, NodeProcessUniqueId
+| where ConnTime between (NodeStartTime .. (NodeStartTime + networkWindow))
+// ============================================================
+// STEP 3: AGGREGATE BY THE PROCESS INSTANCE. One row per
+// (Device, NodeProcessUniqueId) — this specific node.exe
+// started by a remote-access tool and its first five minutes
+// of outbound connections.
+// ============================================================
+| summarize
+    FirstConnTime  = min(ConnTime),
+    LastConnTime   = max(ConnTime),
+    ConnectionCount = count(),
+    RemoteIPs      = make_set(RemoteIP, 20),
+    RemoteUrls     = make_set(RemoteUrl, 20),
+    RemotePorts    = make_set(RemotePort, 20)
+  by NodeStartTime, DeviceId, DeviceName, AccountName,
+     NodeProcessId, NodeProcessUniqueId, NodeCommandLine,
+     NodeFolderPath, NodeSHA256, RemoteAccessParent, RemoteAccessParentPid
+| extend TimeToFirstConn = FirstConnTime - NodeStartTime
+| order by NodeStartTime desc

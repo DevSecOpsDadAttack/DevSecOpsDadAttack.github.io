@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Azure"
-subtitle: "Platform — 5 queries"
+subtitle: "Platform — 7 queries"
 permalink: /kql-library/tag/azure/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/azure/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Platform</p>
   <h2>Azure</h2>
-  <p>5 queries tagged with this platform.
+  <p>7 queries tagged with this platform.
   </p>
 </section>
 
@@ -21,6 +21,13 @@ permalink: /kql-library/tag/azure/
       <span class="kql-lib-query-title">Detect Autogen Studio Agent Tool Execution Anomaly</span>
     </a>
     <p class="kql-lib-query-desc">AutoGen Studio-hosted AI agent taking code-execution or sensitive-tool actions outside its baseline set — the 'AutoJack' agent-abuse shape.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-azure-destructive-operations-by-workload-identity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Azure Destructive Operations By Workload Identity</span>
+    </a>
+    <p class="kql-lib-query-desc">Storm-3168-style Azure destruction: bulk delete, lock removal and recovery-inhibiting operations by one identity, classified by the ARM operation's verb segment and counting failed attempts as intent.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-ci-build-egress-to-first-seen-domain/' | relative_url }}">
@@ -49,5 +56,12 @@ permalink: /kql-library/tag/azure/
       <span class="kql-lib-query-title">Hunt Azure Diagnostic Setting Deletions</span>
     </a>
     <p class="kql-lib-query-desc">Deletions of Azure diagnostic settings — the moment an attacker turns off logging (T1562.008). Step 1 of a two-step sequence.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-arm-token-from-new-ip/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Service Principal Arm Token From New IP</span>
+    </a>
+    <p class="kql-lib-query-desc">Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.</p>
   </li>
 </ul>

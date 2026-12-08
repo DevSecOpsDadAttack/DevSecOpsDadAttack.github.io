@@ -49,7 +49,7 @@ js:
     <a class="kql-lib-tag kql-lib-tag-deepdive" href="{{ '/kql-library/tag/deep-dive/' | relative_url }}"><i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive</a>
 </div>
 <div class="kql-lib-query-actions">
-  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/" target="_blank" rel="noopener">
+  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/" target="_blank" rel="noopener">
     <i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive
   </a>
   <button type="button" class="kql-lib-copy-btn" data-copy-target="kql-code-hunt-outlook-calendar-c2-far-future-standing-meeting">
@@ -68,7 +68,7 @@ js:
 // in the future in fixed low-attention time windows — carrying the operator-agent traffic in the
 // event body. Reads OfficeActivity for calendar-item creation with far-future StartTime and
 // repeating cadence.
-// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/
+// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/
 // Tactics: Command and Control, Persistence
 // Techniques: T1071, T1546
 // Actors: CAV3RN

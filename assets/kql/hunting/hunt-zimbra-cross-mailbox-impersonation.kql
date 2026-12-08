@@ -1,0 +1,35 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox
+// acted on (name=). Relies on aname= being logged; confirm in a lab first.
+// Source: KQL Detection of the Week: Lost in Paraphrase (2026-12-01) — https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// Tactics: Initial Access
+// Techniques: T1656
+// Platforms: Linux
+// Data: Syslog
+
+// Zimbra mailbox.log, wherever it lands for you. Shown here in Syslog.
+// If you collect it as a custom text log, change the table and column.
+Syslog
+| where TimeGenerated >= ago(7d)
+| where SyslogMessage has_any ("SaveDraftRequest", "SendMsgRequest")
+// mailbox.log context block:
+// [name=<mailbox acted on>;aname=<authenticated account, when different>;ip=...;oip=...;ua=...;]
+| extend MailboxName = tolower(extract(@"[\[;]name=([^;\]]+)", 1, SyslogMessage)),
+         AuthName    = tolower(extract(@"[\[;]aname=([^;\]]+)", 1, SyslogMessage)),
+         Oip         = extract(@"[\[;]oip=([^;\]]+)", 1, SyslogMessage),
+         Ip          = extract(@"[\[;]ip=([^;\]]+)", 1, SyslogMessage),
+         Request     = extract(@"(SaveDraftRequest|SendMsgRequest)", 1, SyslogMessage)
+// extract() returns "" on no match. coalesce() skips empty strings too.
+| extend ClientIP = coalesce(Oip, Ip)
+| where isnotempty(AuthName) and isnotempty(MailboxName) and AuthName != MailboxName
+// One AUTHENTICATED account, many mailboxes. Not many accounts per IP.
+| summarize
+    Requests         = count(),
+    MailboxesActedOn = dcount(MailboxName),
+    Mailboxes        = make_set(MailboxName, 20),
+    RequestTypes     = make_set(Request),
+    ClientIPs        = make_set(ClientIP, 10),
+    FirstSeen        = min(TimeGenerated),
+    LastSeen         = max(TimeGenerated)
+  by AuthName, Host = HostName
+| order by MailboxesActedOn desc, Requests desc

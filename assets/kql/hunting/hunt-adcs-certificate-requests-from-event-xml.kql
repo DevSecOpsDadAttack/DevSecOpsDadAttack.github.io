@@ -1,0 +1,25 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// AD CS certificate requests (4886/4887) with Requester, Subject and template read from the event XML,
+// not from the rendered message text.
+// Source: KQL Detection of the Week: Your Detection Is Looking For a Process That Never Existed (2026-11-02) — https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/
+// Tactics: Credential Access
+// Techniques: T1649
+// Platforms: Windows
+// Data: SecurityEvent
+
+SecurityEvent
+| where TimeGenerated >= ago(2d)
+| where EventID in (4886, 4887)
+| extend Data = parse_xml(EventData).EventData.Data
+| mv-apply d = Data on (
+    summarize Fields = make_bag(bag_pack(tostring(d["@Name"]), tostring(d["#text"])))
+  )
+| extend Requester  = tostring(Fields.Requester),
+         Subject    = tostring(Fields.Subject),
+         Attributes = tostring(Fields.Attributes),
+         RequestId  = tostring(Fields.RequestId)
+// No dedicated template-name field in these events. When the
+// requester supplies one, it shows up inside Attributes.
+| extend TemplateFromAttributes = extract(@"(?i)CertificateTemplate:([^\r\n]+)", 1, Attributes)
+| project TimeGenerated, Computer, EventID, RequestId, Requester, Subject,
+          TemplateFromAttributes, Attributes

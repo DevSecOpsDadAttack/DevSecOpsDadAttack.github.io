@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "T1078.004"
-subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+subtitle: "MITRE ATT&amp;CK Technique — 5 queries"
 permalink: /kql-library/tag/t1078-004/
 ---
 
@@ -10,18 +10,39 @@ permalink: /kql-library/tag/t1078-004/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
   <h2>T1078.004</h2>
-  <p>2 queries tagged with this technique.
+  <p>5 queries tagged with this technique.
   <br><a href="https://attack.mitre.org/techniques/T1078/004/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-password-spray-then-primary-auth-success/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Password Spray Then Primary Auth Success</span>
+    </a>
+    <p class="kql-lib-query-desc">Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-service-principal-new-location-and-graph-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Service Principal New Location And Graph Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-smartconnect-session-without-signin/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
       <span class="kql-lib-query-title">Detect Smartconnect Session Without Signin</span>
     </a>
     <p class="kql-lib-query-desc">Microsoft SmartConnect (CVE-2026-55040) sessions lacking a corresponding sign-in event — absence-detection with windowed leftouter + countif.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-arm-token-from-new-ip/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Service Principal Arm Token From New IP</span>
+    </a>
+    <p class="kql-lib-query-desc">Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/identity/whos-activating-roles-via-pim/' | relative_url }}">

@@ -24,12 +24,28 @@ permalink: /kql-library/analytics-rules/
     <p class="kql-lib-query-desc">AutoGen Studio-hosted AI agent taking code-execution or sensitive-tool actions outside its baseline set — the 'AutoJack' agent-abuse shape.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-azure-destructive-operations-by-workload-identity/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Azure Destructive Operations By Workload Identity</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-azure-destructive-operations-by-workload-identity.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Storm-3168-style Azure destruction: bulk delete, lock removal and recovery-inhibiting operations by one identity, classified by the ARM operation's verb segment and counting failed attempts as intent.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-ci-build-egress-to-first-seen-domain/' | relative_url }}">
       <span class="kql-lib-query-title">Detect Ci Build Egress To First Seen Domain</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
       <code class="kql-lib-query-file">detect-ci-build-egress-to-first-seen-domain.kql</code>
     </a>
     <p class="kql-lib-query-desc">CI/CD build process reaching out to a domain never seen from your build fleet before — 'the build that called a stranger.'</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-clickfix-runmru-paste-then-explorer-launch/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Clickfix Runmru Paste Then Explorer Launch</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-clickfix-runmru-paste-then-explorer-launch.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">ClickFix: a command written to the Run dialog's RunMRU key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-diagnostic-deletion-then-tenant-activity-same-session/' | relative_url }}">
@@ -64,6 +80,14 @@ permalink: /kql-library/analytics-rules/
     <p class="kql-lib-query-desc">Excel loading an XLL add-in that then spawns a shell or beacons out — the spreadsheet-as-shell malware delivery vector.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Identity Attack Chain Risky Signin To Persistence</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-identity-attack-chain-risky-signin-to-persistence.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-nextjs-middleware-authorization-bypass/' | relative_url }}">
       <span class="kql-lib-query-title">Detect Nextjs Middleware Authorization Bypass</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
@@ -80,6 +104,14 @@ permalink: /kql-library/analytics-rules/
     <p class="kql-lib-query-desc">OAuth token used from a country the user has never signed in from — ToddyCat/Umbrij downstream shape where the token itself is the payload.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-password-spray-then-primary-auth-success/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Password Spray Then Primary Auth Success</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-password-spray-then-primary-auth-success.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-peoplesoft-process-spawning-unexpected-shell/' | relative_url }}">
       <span class="kql-lib-query-title">Detect Peoplesoft Process Spawning Unexpected Shell</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
@@ -94,6 +126,22 @@ permalink: /kql-library/analytics-rules/
       <code class="kql-lib-query-file">detect-remote-shell-command-arrival-over-wire.kql</code>
     </a>
     <p class="kql-lib-query-desc">Shell command that arrived over the network — outbound-then-inbound-executed script pattern uncommon in legitimate remote code execution.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-service-principal-new-location-and-graph-activity/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Service Principal New Location And Graph Activity</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-service-principal-new-location-and-graph-activity.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Sharepoint Server Exploit Request Then Host Activity</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-sharepoint-server-exploit-request-then-host-activity.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-toolshell-rce-encoded-command/' | relative_url }}">
@@ -134,6 +182,14 @@ permalink: /kql-library/analytics-rules/
       <code class="kql-lib-query-file">detect-unsigned-dll-load-verified-signing-state.kql</code>
     </a>
     <p class="kql-lib-query-desc">Unsigned DLL loads, using IsSigned/SigningStatus rather than treating an empty SHA256 as unsigned (the field is documented as usually-populated, not always).</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain/' | relative_url }}">
+      <span class="kql-lib-query-title">Detect Vcenter Auth Bypass Appliance Log Chain</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">detect-vcenter-auth-bypass-appliance-log-chain.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-vpn-session-without-prior-authentication/' | relative_url }}">

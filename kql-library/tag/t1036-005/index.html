@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "T1036.005"
-subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+subtitle: "MITRE ATT&amp;CK Technique — 3 queries"
 permalink: /kql-library/tag/t1036-005/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/t1036-005/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
   <h2>T1036.005</h2>
-  <p>2 queries tagged with this technique.
+  <p>3 queries tagged with this technique.
   <br><a href="https://attack.mitre.org/techniques/T1036/005/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -22,6 +22,13 @@ permalink: /kql-library/tag/t1036-005/
       <span class="kql-lib-query-title">Detect Dll Masquerading As Microsoft Defender</span>
     </a>
     <p class="kql-lib-query-desc">DLLs pretending to be Microsoft Defender via resource-level publisher/original-filename metadata — a Vidar Stealer TTP.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-executed-then-unlinked-binary-by-location/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Linux Executed Then Unlinked Binary By Location</span>
+    </a>
+    <p class="kql-lib-query-desc">Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-linux-process-argv0-vs-executable-mismatch/' | relative_url }}">

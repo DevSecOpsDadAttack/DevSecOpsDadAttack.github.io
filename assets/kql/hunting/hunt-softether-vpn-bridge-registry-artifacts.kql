@@ -1,0 +1,22 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// SoftEther VPN bridge artifacts that survive a rebrand: the SEVPNBRIDGE service and SoftEther
+// registry paths, with the service binary read from ImagePath.
+// Source: KQL Detection of the Week: Lost in Paraphrase (2026-12-01) — https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// Tactics: Persistence
+// Techniques: T1543.003
+// Actors: Webworm
+// Platforms: Windows
+// Data: DeviceRegistryEvents
+
+DeviceRegistryEvents
+| where Timestamp >= ago(30d)
+| where RegistryKey has_any ("SEVPNBRIDGE", "SoftEther")
+// services.exe writes the service key, so the binary is in ImagePath,
+// not in InitiatingProcessFileName.
+| extend ServiceBinary = iff(RegistryValueName =~ "ImagePath", RegistryValueData, "")
+| summarize
+    FirstSeen       = min(Timestamp),
+    Keys            = make_set(RegistryKey, 10),
+    ServiceBinaries = make_set_if(ServiceBinary, isnotempty(ServiceBinary), 5),
+    Writers         = make_set(InitiatingProcessFolderPath, 10)
+  by DeviceId, DeviceName

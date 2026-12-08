@@ -1,0 +1,17 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// How populated every column in a table actually is in your workspace — the check to run before a
+// detection filters on a field, and again after an agent upgrade.
+// Source: KQL Detection of the Week: The Last Ledger (2026-12-07) — https://devsecopsdadattack.com/2026-12-07-KQL-Detection-of-the-Week-The-Last-Ledger/
+// Data: DeviceNetworkEvents
+
+// How populated is every column in this table, in this workspace?
+// Swap the table name; sort ascending to see what your detections can't rely on.
+DeviceNetworkEvents
+| where Timestamp > ago(1d)
+| take 10000
+| project Row = pack_all(false)   // false = keep null/empty columns; the count depends on them
+| mv-expand kind=array Field = Row
+| extend Column = tostring(Field[0]), Value = tostring(Field[1])
+| summarize Rows = count(), Populated = countif(isnotempty(Value) and Value !in ("{}", "[]")) by Column
+| extend PctPopulated = round(100.0 * Populated / Rows, 1)
+| order by PctPopulated asc

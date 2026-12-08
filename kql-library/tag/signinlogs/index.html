@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "SigninLogs"
-subtitle: "Data Source — 8 queries"
+subtitle: "Data Source — 10 queries"
 permalink: /kql-library/tag/signinlogs/
 ---
 
@@ -10,17 +10,31 @@ permalink: /kql-library/tag/signinlogs/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Data Source</p>
   <h2>SigninLogs</h2>
-  <p>8 queries tagged with this data source.
+  <p>10 queries tagged with this data source.
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Identity Attack Chain Risky Signin To Persistence</span>
+    </a>
+    <p class="kql-lib-query-desc">Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts.</p>
+  </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-oauth-token-used-from-novel-country/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
       <span class="kql-lib-query-title">Detect Oauth Token Used From Novel Country</span>
     </a>
     <p class="kql-lib-query-desc">OAuth token used from a country the user has never signed in from — ToddyCat/Umbrij downstream shape where the token itself is the payload.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-password-spray-then-primary-auth-success/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Password Spray Then Primary Auth Success</span>
+    </a>
+    <p class="kql-lib-query-desc">Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-smartconnect-session-without-signin/' | relative_url }}">

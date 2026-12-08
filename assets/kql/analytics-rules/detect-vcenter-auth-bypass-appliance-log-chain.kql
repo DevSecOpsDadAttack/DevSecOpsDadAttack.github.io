@@ -1,0 +1,115 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and
+// the chain even when its first link is missing.
+// Source: KQL Detection of the Week: Lost in Paraphrase (2026-12-01) — https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/
+// Tactics: Initial Access, Persistence, Privilege Escalation
+// Techniques: T1190, T1136.001, T1548.003, T1552.004
+// Platforms: VMware
+// Data: Syslog
+
+let lookback       = 7d;
+let SequenceWindow = 24h;
+// ============================================================
+// STAGE 1: THE APPLIANCE'S OWN RECORD.
+// Each signal is a step Rapid7 recorded in its CVE-2026-123890
+// lab, read from the log file that recorded it. None of them is a
+// Windows event, and none of them is "a login".
+// ============================================================
+let VcsaSignals =
+    Syslog
+    | where TimeGenerated >= ago(lookback)
+    // Cheap term prefilter before the per-row case().
+    | where SyslogMessage has_any ("data.mdb", "local-accounts", "appliance", "superAdmin", "bash")
+    | extend Signal = case(
+          // vmdird-syslog.log: a remote database-copy GRANT for data.mdb,
+          // which holds the STS signing key. A grant, not a confirmed transfer.
+          SyslogMessage has "Remote DB transfer" and SyslogMessage has "data.mdb"
+            and SyslogMessage has "granted",                                         "DirectoryDBTransferGranted",
+          // endpoint-access.log: a write REQUEST against local accounts
+          // (create, change, or delete; the lab deleted its account afterward).
+          SyslogMessage matches regex
+            @"(?i)\b(POST|PUT|PATCH|DELETE)\s+/(rest|api)/appliance/local-accounts", "LocalAccountWriteRequested",
+          // endpoint-access.log: a write to the SSH or shell settings. The
+          // method says "write". It doesn't say "enable", or that it worked.
+          SyslogMessage matches regex
+            @"(?i)\b(POST|PUT|PATCH)\s+/(rest|api)/appliance/access/(ssh|shell)",   "SSHOrShellSettingsWrite",
+          // audit.log (EXECVE): an account placed in superAdmin.
+          SyslogMessage has "superAdmin"
+            and SyslogMessage has_any ("useradd", "usermod", "add-user", "add-user-to-group"),
+                                                                                     "SuperAdminUserAddCommand",
+          // sshinfo.log writes "COMMAND=/bin/bash -i". audit.log's EXECVE
+          // record quotes each argument separately: a2="/bin/bash" a3="-i".
+          SyslogMessage has "sudo"
+            and SyslogMessage matches regex @"/bin/(ba)?sh(""\s+a\d+="")?\s*-i\b",    "InteractiveShellCommandObserved",
+                                                                                     "")
+    | where isnotempty(Signal)
+    // coalesce() skips nulls AND empty strings, so an empty HostName falls through.
+    | extend Device = coalesce(HostName, HostIP)
+    | project TimeGenerated, Device, Signal, SyslogMessage;
+let Grants =
+    VcsaSignals
+    | where Signal == "DirectoryDBTransferGranted"
+    | project Device, GrantTime = TimeGenerated, GrantLine = SyslogMessage;
+let FollowOns =
+    VcsaSignals
+    | where Signal != "DirectoryDBTransferGranted"
+    | project Device, FollowTime = TimeGenerated, FollowSignal = Signal, FollowLine = SyslogMessage;
+// ============================================================
+// STAGE 2: WHAT CAME AFTER EACH GRANT.
+// Order is checked per event, not per device: a follow-on only
+// counts if it happened after THIS grant and inside the window.
+// A grant with nothing after it is still kept (leftouter).
+// ============================================================
+let GrantSequences =
+    Grants
+    | join kind=leftouter FollowOns on Device
+    | extend InSequence = isnotnull(FollowTime)
+                          and FollowTime between (GrantTime .. (GrantTime + SequenceWindow))
+    | summarize
+        FollowOnSignals = make_set_if(FollowSignal, InSequence),
+        FirstFollowOn   = minif(FollowTime, InSequence),
+        FollowOnLines   = make_set_if(FollowLine, InSequence, 10)
+      by Device, GrantTime, GrantLine
+    | extend Verdict = case(
+          set_has_element(FollowOnSignals, "InteractiveShellCommandObserved")
+            or set_has_element(FollowOnSignals, "SuperAdminUserAddCommand"), "DBTransferGrantThenRootPathCommands",
+          set_has_element(FollowOnSignals, "LocalAccountWriteRequested")
+            or set_has_element(FollowOnSignals, "SSHOrShellSettingsWrite"),    "DBTransferGrantThenAccessSettingsWrite",
+                                                                         "DBTransferGrantAlone")
+    | project Device, Verdict, FirstSeen = GrantTime, FirstFollowOn, FollowOnSignals,
+              Evidence = array_concat(pack_array(GrantLine), FollowOnLines);
+// ============================================================
+// STAGE 3: THE CHAIN WITHOUT ITS FIRST LINK.
+// If vmdird's log isn't forwarded, the grant is invisible. Two or
+// more DIFFERENT follow-on steps on one appliance, in one window,
+// with no grant anywhere near them, still deserve a look.
+// ============================================================
+let OrphanChains =
+    FollowOns
+    | summarize
+        FollowOnSignals = make_set(FollowSignal),
+        FirstFollowOn   = min(FollowTime),
+        LastFollowOn    = max(FollowTime),
+        Evidence        = make_set(FollowLine, 10)
+      by Device, Window = bin(FollowTime, SequenceWindow)
+    | where array_length(FollowOnSignals) >= 2
+    | join kind=leftouter (Grants | project Device, GrantTime) on Device
+    | summarize
+        GrantsNearby   = countif(GrantTime between ((FirstFollowOn - SequenceWindow) .. LastFollowOn)),
+        FollowOnSignals = take_any(FollowOnSignals),
+        Evidence        = take_any(Evidence)
+      by Device, Window, FirstFollowOn
+    | where GrantsNearby == 0
+    | project Device, Verdict = "AccessSettingsWritesNoGrantObserved", FirstSeen = FirstFollowOn,
+              FirstFollowOn, FollowOnSignals, Evidence;
+// ============================================================
+// THE VERDICT.
+// ============================================================
+union GrantSequences, OrphanChains
+| extend Severity = case(
+      Verdict == "DBTransferGrantThenRootPathCommands",                  1,
+      Verdict == "DBTransferGrantThenAccessSettingsWrite",     1,
+      Verdict == "AccessSettingsWritesNoGrantObserved", 2,
+                                                          3)
+| project Severity, Verdict, Device, FirstSeen, FirstFollowOn, FollowOnSignals, Evidence
+| order by Severity asc, FirstSeen desc

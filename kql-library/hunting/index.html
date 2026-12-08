@@ -16,6 +16,30 @@ permalink: /kql-library/hunting/
 <h3 class="kql-lib-subcat-heading">Standalone</h3>
 <ul class="kql-lib-query-list list-unstyled" role="list">
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-certificate-requests-from-event-xml/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Adcs Certificate Requests From Event Xml</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-adcs-certificate-requests-from-event-xml.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">AD CS certificate requests (4886/4887) with Requester, Subject and template read from the event XML, not from the rendered message text.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-web-enrollment-by-machine-account/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Adcs Web Enrollment By Machine Account</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-adcs-web-enrollment-by-machine-account.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Machine accounts posting to AD CS web enrollment (/certsrv/) — consistent with ESC8 NTLM relay, from the CA's own IIS log.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-ascii-smuggling-unicode-tag-block-email-subject/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Ascii Smuggling Unicode Tag Block Email Subject</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-ascii-smuggling-unicode-tag-block-email-subject.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">ASCII smuggling and invisible-character obfuscation in inbound email subjects, classified by Unicode code-point range instead of a character list, with hidden tag-block text decoded back to readable ASCII.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-azure-diagnostic-setting-deletions/' | relative_url }}">
       <span class="kql-lib-query-title">Hunt Azure Diagnostic Setting Deletions</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
@@ -30,6 +54,14 @@ permalink: /kql-library/hunting/
       <code class="kql-lib-query-file">hunt-blockchain-rpc-c2-dead-drop.kql</code>
     </a>
     <p class="kql-lib-query-desc">C2 traffic hidden inside blockchain-RPC calls to public utilities (QuickNode, Alchemy) — 'the dead drop is a public utility.'</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-bulk-account-creation-then-credential-issuance/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Bulk Account Creation Then Credential Issuance</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-bulk-account-creation-then-credential-issuance.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">LLM credential farming: bulk account creation from one source followed quickly by API key or credential issuance on the new accounts, covering both same-actor and handoff paths.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-c2-beacon-by-connection-window-rhythm/' | relative_url }}">
@@ -48,6 +80,14 @@ permalink: /kql-library/hunting/
     <p class="kql-lib-query-desc">Endpoint-side hunt for Project CAV3RN's local file artifact (`logAzure.txt` and family) — config persistence written by the module.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-cisco-ios-xe-webui-implant-sequence/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Cisco Ios Xe Webui Implant Sequence</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-cisco-ios-xe-webui-implant-sequence.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Cisco IOS XE web UI implant stages from device syslog: privilege configuration, web UI login, and an unexpected file installed through the web UI.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-cloud-metadata-ssrf-normalized-forms/' | relative_url }}">
       <span class="kql-lib-query-title">Hunt Cloud Metadata Ssrf Normalized Forms</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
@@ -62,6 +102,22 @@ permalink: /kql-library/hunting/
       <code class="kql-lib-query-file">hunt-cloud-storage-bucket-lookalike-references.kql</code>
     </a>
     <p class="kql-lib-query-desc">References to cloud storage buckets whose names are lookalikes of your real ones — homoglyphs, dashes-for-underscores, plausibly-typosquatted variants.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-compromised-python-package-and-pth-startup-hook/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Compromised Python Package And Pth Startup Hook</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-compromised-python-package-and-pth-startup-hook.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Known-bad LiteLLM releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-container-exec-shell-via-containerd-shim/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Container Exec Shell Via Containerd Shim</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-container-exec-shell-via-containerd-shim.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival after the container's entrypoint, with repeating liveness probes excluded.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-credential-compromise-signin-audit-alert-three-table/' | relative_url }}">
@@ -96,6 +152,14 @@ permalink: /kql-library/hunting/
     <p class="kql-lib-query-desc">Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-explorer-launched-download-cradle/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Explorer Launched Download Cradle</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-explorer-launched-download-cradle.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with URL, encoded or IEX-style command lines.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-first-time-admin-operation-user-baseline/' | relative_url }}">
       <span class="kql-lib-query-title">Hunt First Time Admin Operation User Baseline</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
@@ -104,12 +168,44 @@ permalink: /kql-library/hunting/
     <p class="kql-lib-query-desc">Baselines identities that have ever executed admin operations, then alerts when an account outside that set succeeds — 'the admin who has never administered.'</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-image-load-signature-state-per-device/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Image Load Signature State Per Device</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-image-load-signature-state-per-device.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on each device's root store), separating unsigned from no-certificate-record.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-inflated-file-payload-evading-size-based-av-scan/' | relative_url }}">
       <span class="kql-lib-query-title">Hunt Inflated File Payload Evading Size Based Av Scan</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
       <code class="kql-lib-query-file">hunt-inflated-file-payload-evading-size-based-av-scan.kql</code>
     </a>
     <p class="kql-lib-query-desc">File downloads anomalously large for their kind — Vidar's null-byte padding trick to slip past AV scanners that skip files above a size ceiling.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-inno-setup-engine-launched-from-temp/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Inno Setup Engine Launched From Temp</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-inno-setup-engine-launched-from-temp.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">The Inno Setup engine identified precisely (.tmp image in an is-*.tmp folder with /SL5=), with the original installer's path recovered for pivoting.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-executed-then-unlinked-binary-by-location/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Linux Executed Then Unlinked Binary By Location</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-linux-executed-then-unlinked-binary-by-location.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-file-written-then-passed-to-shell/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Linux File Written Then Passed To Shell</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-linux-file-written-then-passed-to-shell.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">A file written to disk and handed to a shell by path within a minute — the dropper step identified by how the file was used, not by a .sh extension.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-linux-process-argv0-vs-executable-mismatch/' | relative_url }}">
@@ -126,6 +222,30 @@ permalink: /kql-library/hunting/
       <code class="kql-lib-query-file">hunt-metadata-ip-any-encoded-form-inspecting-dns-answer.kql</code>
     </a>
     <p class="kql-lib-query-desc">Inspects what DNS actually resolved to (the Answer field), not what the caller wrote — catches every obfuscated string form of the metadata IPs at the resolver level.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-mqtt-c2-reconnection-cadence/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Mqtt C2 Reconnection Cadence</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-mqtt-c2-reconnection-cadence.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Periodic reconnection to external brokers (the MQTT C2 shape) measured by the regularity of the reconnect interval, not by port 1883/8883 alone — the port is not the protocol.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nginx-worker-connections-warning-with-worker-exits/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Nginx Worker Connections Warning With Worker Exits</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-nginx-worker-connections-warning-with-worker-exits.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">NGINX worker_connections exhaustion warnings as the lead, with worker exits in the same window as context — not crash signatures alone.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nodejs-spawned-by-remote-access-tool/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Nodejs Spawned By Remote Access Tool</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-nodejs-spawned-by-remote-access-tool.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-npm-postinstall-config-modification-no-user-context/' | relative_url }}">
@@ -152,6 +272,38 @@ permalink: /kql-library/hunting/
     <p class="kql-lib-query-desc">Project CAV3RN's Outlook calendar C2 — standing meetings scheduled decades in the future in fixed low-attention windows, carrying operator-agent traffic in the event body.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-screenconnect-client-to-unsanctioned-relay/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Screenconnect Client To Unsanctioned Relay</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-screenconnect-client-to-unsanctioned-relay.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">ScreenConnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-arm-token-from-new-ip/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Service Principal Arm Token From New IP</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-service-principal-arm-token-from-new-ip.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-new-to-microsoft-graph/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Service Principal New To Microsoft Graph</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-service-principal-new-to-microsoft-graph.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Service principals calling Microsoft Graph for the first time, baselined against the same resource so long-lived apps that just started using Graph aren't dropped.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-softether-vpn-bridge-registry-artifacts/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Softether Vpn Bridge Registry Artifacts</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-softether-vpn-bridge-registry-artifacts.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">SoftEther VPN bridge artifacts that survive a rebrand: the SEVPNBRIDGE service and SoftEther registry paths, with the service binary read from ImagePath.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-suspicious-user-consented-oauth-app-grants/' | relative_url }}">
       <span class="kql-lib-query-title">Hunt Suspicious User Consented Oauth App Grants</span>
       <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
@@ -166,6 +318,22 @@ permalink: /kql-library/hunting/
       <code class="kql-lib-query-file">hunt-teams-phishing-then-suspicious-login-correlation.kql</code>
     </a>
     <p class="kql-lib-query-desc">Teams phishing messages correlated with subsequent suspicious sign-ins for the same recipient — deals with ExternalAccess not being populated by falling back to sender-domain-outside-org.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-vcenter-directory-service-traffic-from-unexpected-networks/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Vcenter Directory Service Traffic From Unexpected Networks</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-vcenter-directory-service-traffic-from-unexpected-networks.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Traffic to vCenter's directory service (vmdir) ports from networks that aren't supposed to reach it, using the appliance documentation's ports.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-zimbra-cross-mailbox-impersonation/' | relative_url }}">
+      <span class="kql-lib-query-title">Hunt Zimbra Cross Mailbox Impersonation</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive article available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <code class="kql-lib-query-file">hunt-zimbra-cross-mailbox-impersonation.kql</code>
+    </a>
+    <p class="kql-lib-query-desc">Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). Relies on aname= being logged; confirm in a lab first.</p>
   </li>
 </ul>
 <h3 class="kql-lib-subcat-heading">Eventid Forensics</h3>

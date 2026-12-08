@@ -49,7 +49,7 @@ js:
     <a class="kql-lib-tag kql-lib-tag-deepdive" href="{{ '/kql-library/tag/deep-dive/' | relative_url }}"><i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive</a>
 </div>
 <div class="kql-lib-query-actions">
-  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/" target="_blank" rel="noopener">
+  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/" target="_blank" rel="noopener">
     <i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive
   </a>
   <button type="button" class="kql-lib-copy-btn" data-copy-target="kql-code-hunt-dns-aaaa-record-covert-recovery-channel">
@@ -67,7 +67,7 @@ js:
 // Detects CAV3RN's DNS AAAA-record recovery channel — the fallback the operator uses when the
 // OAuth token request or Graph validation call fails. Looks for IPv6 addresses returned in AAAA
 // queries that decode as ASCII text or structured config data.
-// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/
+// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/
 // Tactics: Command and Control
 // Techniques: T1071.004, T1132.001
 // Actors: CAV3RN

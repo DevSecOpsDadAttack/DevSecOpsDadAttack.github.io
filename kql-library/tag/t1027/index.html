@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "T1027"
-subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+subtitle: "MITRE ATT&amp;CK Technique — 3 queries"
 permalink: /kql-library/tag/t1027/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/t1027/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
   <h2>T1027</h2>
-  <p>2 queries tagged with this technique.
+  <p>3 queries tagged with this technique.
   <br><a href="https://attack.mitre.org/techniques/T1027/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -22,6 +22,13 @@ permalink: /kql-library/tag/t1027/
       <span class="kql-lib-query-title">Detect Unsigned Dll Load Verified Signing State</span>
     </a>
     <p class="kql-lib-query-desc">Unsigned DLL loads, using IsSigned/SigningStatus rather than treating an empty SHA256 as unsigned (the field is documented as usually-populated, not always).</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-ascii-smuggling-unicode-tag-block-email-subject/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Ascii Smuggling Unicode Tag Block Email Subject</span>
+    </a>
+    <p class="kql-lib-query-desc">ASCII smuggling and invisible-character obfuscation in inbound email subjects, classified by Unicode code-point range instead of a character list, with hidden tag-block text decoded back to readable ASCII.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-cloud-metadata-ssrf-normalized-forms/' | relative_url }}">

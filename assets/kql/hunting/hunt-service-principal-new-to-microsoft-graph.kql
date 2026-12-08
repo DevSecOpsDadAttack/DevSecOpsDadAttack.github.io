@@ -1,0 +1,36 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Service principals calling Microsoft Graph for the first time, baselined against the same resource
+// so long-lived apps that just started using Graph aren't dropped.
+// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/
+// Tactics: Command and Control
+// Techniques: T1102.002
+// Platforms: Azure AD
+// Data: AADServicePrincipalSignInLogs
+
+// The baseline must be scoped to the SAME resource as the population, or the
+// anti-join answers "new service principal" instead of "new to Graph" -- and
+// silently drops the likeliest case: an app registration that has existed for
+// years against other resources and started calling Graph last week.
+let Baseline = AADServicePrincipalSignInLogs
+| where TimeGenerated between (ago(180d) .. ago(30d))
+| where ResultType == "0"   // ResultType is a string in this table
+| where ResourceDisplayName =~ "Microsoft Graph"
+| distinct AppId;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(30d)
+| where ResultType == "0"   // ResultType is a string in this table
+| where ResourceDisplayName =~ "Microsoft Graph"
+| summarize
+    SignIns     = count(),
+    IPs         = make_set(IPAddress, 10),
+    DistinctIPs = dcount(IPAddress),
+    Countries   = make_set(Location, 10),
+    FirstSeen   = min(TimeGenerated),
+    LastSeen    = max(TimeGenerated),
+    ActiveDays  = dcount(bin(TimeGenerated, 1d))
+    by AppId, ServicePrincipalName, ServicePrincipalId
+| join kind=leftanti Baseline on AppId
+| extend ObservedSpanDays = datetime_diff('day', LastSeen, FirstSeen)
+// DistinctIPs and ActiveDays are triage columns, NOT filters. A threshold here
+// would be the volume-gating mistake from two bullets down; read them, don't gate on them.
+| order by FirstSeen desc

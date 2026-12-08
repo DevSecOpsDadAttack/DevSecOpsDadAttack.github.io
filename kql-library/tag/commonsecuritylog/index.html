@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "CommonSecurityLog"
-subtitle: "Data Source — 9 queries"
+subtitle: "Data Source — 10 queries"
 permalink: /kql-library/tag/commonsecuritylog/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/commonsecuritylog/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Data Source</p>
   <h2>CommonSecurityLog</h2>
-  <p>9 queries tagged with this data source.
+  <p>10 queries tagged with this data source.
   </p>
 </section>
 
@@ -63,6 +63,13 @@ permalink: /kql-library/tag/commonsecuritylog/
       <span class="kql-lib-query-title">Hunt Cloud Storage Bucket Lookalike References</span>
     </a>
     <p class="kql-lib-query-desc">References to cloud storage buckets whose names are lookalikes of your real ones — homoglyphs, dashes-for-underscores, plausibly-typosquatted variants.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-vcenter-directory-service-traffic-from-unexpected-networks/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Vcenter Directory Service Traffic From Unexpected Networks</span>
+    </a>
+    <p class="kql-lib-query-desc">Traffic to vCenter's directory service (vmdir) ports from networks that aren't supposed to reach it, using the appliance documentation's ports.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-spring-boot-heapdump-exfiltration-commonsecuritylog/' | relative_url }}">

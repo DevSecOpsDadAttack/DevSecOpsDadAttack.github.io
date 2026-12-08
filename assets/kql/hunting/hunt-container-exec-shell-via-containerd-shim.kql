@@ -1,0 +1,30 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival
+// after the container's entrypoint, with repeating liveness probes excluded.
+// Source: KQL Detection of the Week: Your Detection Is Looking For a Process That Never Existed (2026-11-02) — https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/
+// Tactics: Execution
+// Techniques: T1609
+// Platforms: Linux
+// Data: DeviceProcessEvents
+
+let lookback = 1d;
+let entrypointGraceSeconds = 120;
+DeviceProcessEvents
+| where Timestamp >= ago(lookback)
+| where InitiatingProcessFileName startswith "containerd-shim"
+     or InitiatingProcessFileName in~ ("conmon", "crun", "runc")
+| where FileName in~ ("sh", "bash", "dash", "ash", "zsh", "busybox")
+| extend SecondsAfterParentStart =
+      datetime_diff('second', ProcessCreationTime, InitiatingProcessCreationTime)
+// The entrypoint is born with the container. An exec arrives later.
+| where SecondsAfterParentStart > entrypointGraceSeconds
+| summarize
+    Execs     = count(),
+    FirstExec = min(Timestamp),
+    LastExec  = max(Timestamp),
+    Accounts  = make_set(AccountName, 5)
+  by DeviceName, ShimPid = InitiatingProcessId, ProcessCommandLine
+// Exec liveness/readiness probes repeat on a schedule.
+// Humans and attackers usually don't.
+| where Execs <= 3
+| order by FirstExec desc

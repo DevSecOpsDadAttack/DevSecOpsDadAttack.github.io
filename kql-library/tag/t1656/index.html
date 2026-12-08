@@ -1,0 +1,33 @@
+---
+layout: page
+title: "T1656"
+subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+permalink: /kql-library/tag/t1656/
+---
+
+<p class="kql-lib-crumbs"><a href="{{ '/kql-library/' | relative_url }}">&larr; All KQL categories</a></p>
+
+<section class="attack-home-intro attack-home-intro-lib">
+  <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
+  <h2>T1656</h2>
+  <p>2 queries tagged with this technique.
+  <br><a href="https://attack.mitre.org/techniques/T1656/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
+  </p>
+</section>
+
+<ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/email-and-phishing/hunt-brand-spoofing-header-from-vs-envelope-sender/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Email &amp; Phishing</span>
+      <span class="kql-lib-query-title">Hunt Brand Spoofing Header From Vs Envelope Sender</span>
+    </a>
+    <p class="kql-lib-query-desc">Brand spoofing where the sender the user sees (header From, P2) names a protected brand but the authenticated envelope sender (P1) doesn't.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-zimbra-cross-mailbox-impersonation/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Zimbra Cross Mailbox Impersonation</span>
+    </a>
+    <p class="kql-lib-query-desc">Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). Relies on aname= being logged; confirm in a lab first.</p>
+  </li>
+</ul>

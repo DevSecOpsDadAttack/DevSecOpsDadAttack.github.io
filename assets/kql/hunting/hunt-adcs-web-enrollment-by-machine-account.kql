@@ -1,0 +1,19 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Machine accounts posting to AD CS web enrollment (/certsrv/) — consistent with ESC8 NTLM relay, from
+// the CA's own IIS log.
+// Source: KQL Detection of the Week: Two Things Called SharePoint (2026-11-12) — https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/
+// Tactics: Credential Access
+// Techniques: T1649
+// Platforms: Windows
+// Data: W3CIISLog
+
+W3CIISLog
+| where TimeGenerated >= ago(7d)
+| where csUriStem startswith "/certsrv/" and csMethod == "POST"
+// Web enrollment is mostly for people. A machine account (DC01$)
+// submitting a request here is consistent with ESC8 relay, and
+// worth a look. It isn't proof: some legitimate automation enrolls
+// through web enrollment too.
+| where csUserName endswith "$"
+| summarize Requests = count(), Pages = make_set(csUriStem, 5)
+    by Computer, csUserName, cIP, bin(TimeGenerated, 5m)

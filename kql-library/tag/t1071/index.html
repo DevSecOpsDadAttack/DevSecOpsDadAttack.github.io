@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "T1071"
-subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+subtitle: "MITRE ATT&amp;CK Technique — 3 queries"
 permalink: /kql-library/tag/t1071/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/t1071/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
   <h2>T1071</h2>
-  <p>2 queries tagged with this technique.
+  <p>3 queries tagged with this technique.
   <br><a href="https://attack.mitre.org/techniques/T1071/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -22,6 +22,13 @@ permalink: /kql-library/tag/t1071/
       <span class="kql-lib-query-title">Hunt C2 Beacon By Connection Window Rhythm</span>
     </a>
     <p class="kql-lib-query-desc">Low-and-slow C2 beacon hunt that counts distinct hourly time windows a process was connected in — not raw connection volume.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-mqtt-c2-reconnection-cadence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Mqtt C2 Reconnection Cadence</span>
+    </a>
+    <p class="kql-lib-query-desc">Periodic reconnection to external brokers (the MQTT C2 shape) measured by the regularity of the reconnect interval, not by port 1883/8883 alone — the port is not the protocol.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-outlook-calendar-c2-far-future-standing-meeting/' | relative_url }}">

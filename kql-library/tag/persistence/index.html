@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Persistence"
-subtitle: "MITRE ATT&amp;CK Tactic — 6 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 15 queries"
 permalink: /kql-library/tag/persistence/
 ---
 
@@ -10,12 +10,33 @@ permalink: /kql-library/tag/persistence/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Persistence</h2>
-  <p>6 queries tagged with this tactic.
+  <p>15 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0003/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Identity Attack Chain Risky Signin To Persistence</span>
+    </a>
+    <p class="kql-lib-query-desc">Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-service-principal-new-location-and-graph-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Service Principal New Location And Graph Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Sharepoint Server Exploit Request Then Host Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward.</p>
+  </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-unsigned-dll-load-verified-signing-state/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
@@ -24,11 +45,39 @@ permalink: /kql-library/tag/persistence/
     <p class="kql-lib-query-desc">Unsigned DLL loads, using IsSigned/SigningStatus rather than treating an empty SHA256 as unsigned (the field is documented as usually-populated, not always).</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Vcenter Auth Bypass Appliance Log Chain</span>
+    </a>
+    <p class="kql-lib-query-desc">vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-bulk-account-creation-then-credential-issuance/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Bulk Account Creation Then Credential Issuance</span>
+    </a>
+    <p class="kql-lib-query-desc">LLM credential farming: bulk account creation from one source followed quickly by API key or credential issuance on the new accounts, covering both same-actor and handoff paths.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-cav3rn-endpoint-local-log-file-artifact/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Cav3rn Endpoint Local Log File Artifact</span>
     </a>
     <p class="kql-lib-query-desc">Endpoint-side hunt for Project CAV3RN's local file artifact (`logAzure.txt` and family) — config persistence written by the module.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-cisco-ios-xe-webui-implant-sequence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Cisco Ios Xe Webui Implant Sequence</span>
+    </a>
+    <p class="kql-lib-query-desc">Cisco IOS XE web UI implant stages from device syslog: privilege configuration, web UI login, and an unexpected file installed through the web UI.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-compromised-python-package-and-pth-startup-hook/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Compromised Python Package And Pth Startup Hook</span>
+    </a>
+    <p class="kql-lib-query-desc">Known-bad LiteLLM releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-first-time-admin-operation-user-baseline/' | relative_url }}">
@@ -50,6 +99,20 @@ permalink: /kql-library/tag/persistence/
       <span class="kql-lib-query-title">Hunt Outlook Calendar C2 Far Future Standing Meeting</span>
     </a>
     <p class="kql-lib-query-desc">Project CAV3RN's Outlook calendar C2 — standing meetings scheduled decades in the future in fixed low-attention windows, carrying operator-agent traffic in the event body.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-arm-token-from-new-ip/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Service Principal Arm Token From New IP</span>
+    </a>
+    <p class="kql-lib-query-desc">Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-softether-vpn-bridge-registry-artifacts/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Softether Vpn Bridge Registry Artifacts</span>
+    </a>
+    <p class="kql-lib-query-desc">SoftEther VPN bridge artifacts that survive a rebrand: the SEVPNBRIDGE service and SoftEther registry paths, with the service binary read from ImagePath.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-suspicious-user-consented-oauth-app-grants/' | relative_url }}">

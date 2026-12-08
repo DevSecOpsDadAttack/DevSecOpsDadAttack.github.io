@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Execution"
-subtitle: "MITRE ATT&amp;CK Tactic — 8 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 15 queries"
 permalink: /kql-library/tag/execution/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/execution/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Execution</h2>
-  <p>8 queries tagged with this tactic.
+  <p>15 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0002/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -22,6 +22,13 @@ permalink: /kql-library/tag/execution/
       <span class="kql-lib-query-title">Detect Autogen Studio Agent Tool Execution Anomaly</span>
     </a>
     <p class="kql-lib-query-desc">AutoGen Studio-hosted AI agent taking code-execution or sensitive-tool actions outside its baseline set — the 'AutoJack' agent-abuse shape.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-clickfix-runmru-paste-then-explorer-launch/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Clickfix Runmru Paste Then Explorer Launch</span>
+    </a>
+    <p class="kql-lib-query-desc">ClickFix: a command written to the Run dialog's RunMRU key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-excel-xll-addin-spawning-shell-or-network/' | relative_url }}">
@@ -52,11 +59,53 @@ permalink: /kql-library/tag/execution/
     <p class="kql-lib-query-desc">SharePoint ToolShell RCE: encoded PowerShell arriving via SharePoint worker processes. Multi-token needles (`certutil -decode`) need `contains`, not `has_any`.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-container-exec-shell-via-containerd-shim/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Container Exec Shell Via Containerd Shim</span>
+    </a>
+    <p class="kql-lib-query-desc">Interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival after the container's entrypoint, with repeating liveness probes excluded.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-encoded-command-usage-across-fleet-time-baseline/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Encoded Command Usage Across Fleet Time Baseline</span>
     </a>
     <p class="kql-lib-query-desc">Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-explorer-launched-download-cradle/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Explorer Launched Download Cradle</span>
+    </a>
+    <p class="kql-lib-query-desc">Fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with URL, encoded or IEX-style command lines.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-inno-setup-engine-launched-from-temp/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Inno Setup Engine Launched From Temp</span>
+    </a>
+    <p class="kql-lib-query-desc">The Inno Setup engine identified precisely (.tmp image in an is-*.tmp folder with /SL5=), with the original installer's path recovered for pivoting.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-executed-then-unlinked-binary-by-location/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Linux Executed Then Unlinked Binary By Location</span>
+    </a>
+    <p class="kql-lib-query-desc">Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-file-written-then-passed-to-shell/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Linux File Written Then Passed To Shell</span>
+    </a>
+    <p class="kql-lib-query-desc">A file written to disk and handed to a shell by path within a minute — the dropper step identified by how the file was used, not by a .sh extension.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nodejs-spawned-by-remote-access-tool/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Nodejs Spawned By Remote Access Tool</span>
+    </a>
+    <p class="kql-lib-query-desc">Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-npm-postinstall-config-modification-no-user-context/' | relative_url }}">

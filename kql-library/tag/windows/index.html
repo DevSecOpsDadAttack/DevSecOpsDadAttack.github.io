@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Windows"
-subtitle: "Platform — 34 queries"
+subtitle: "Platform — 46 queries"
 permalink: /kql-library/tag/windows/
 ---
 
@@ -10,11 +10,18 @@ permalink: /kql-library/tag/windows/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Platform</p>
   <h2>Windows</h2>
-  <p>34 queries tagged with this platform.
+  <p>46 queries tagged with this platform.
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-clickfix-runmru-paste-then-explorer-launch/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Clickfix Runmru Paste Then Explorer Launch</span>
+    </a>
+    <p class="kql-lib-query-desc">ClickFix: a command written to the Run dialog's RunMRU key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser.</p>
+  </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-dll-masquerading-as-microsoft-defender/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
@@ -42,6 +49,13 @@ permalink: /kql-library/tag/windows/
       <span class="kql-lib-query-title">Detect Remote Shell Command Arrival Over Wire</span>
     </a>
     <p class="kql-lib-query-desc">Shell command that arrived over the network — outbound-then-inbound-executed script pattern uncommon in legitimate remote code execution.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Sharepoint Server Exploit Request Then Host Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-toolshell-rce-encoded-command/' | relative_url }}">
@@ -121,6 +135,20 @@ permalink: /kql-library/tag/windows/
     <p class="kql-lib-query-desc">Top `SecurityEvent` `EventID`s with `Activity` (30d) and numeric `CostUSD`.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-certificate-requests-from-event-xml/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Adcs Certificate Requests From Event Xml</span>
+    </a>
+    <p class="kql-lib-query-desc">AD CS certificate requests (4886/4887) with Requester, Subject and template read from the event XML, not from the rendered message text.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-web-enrollment-by-machine-account/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Adcs Web Enrollment By Machine Account</span>
+    </a>
+    <p class="kql-lib-query-desc">Machine accounts posting to AD CS web enrollment (/certsrv/) — consistent with ESC8 NTLM relay, from the CA's own IIS log.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-c2-beacon-by-connection-window-rhythm/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt C2 Beacon By Connection Window Rhythm</span>
@@ -133,6 +161,13 @@ permalink: /kql-library/tag/windows/
       <span class="kql-lib-query-title">Hunt Cav3rn Endpoint Local Log File Artifact</span>
     </a>
     <p class="kql-lib-query-desc">Endpoint-side hunt for Project CAV3RN's local file artifact (`logAzure.txt` and family) — config persistence written by the module.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-compromised-python-package-and-pth-startup-hook/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Compromised Python Package And Pth Startup Hook</span>
+    </a>
+    <p class="kql-lib-query-desc">Known-bad LiteLLM releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-dns-aaaa-record-covert-recovery-channel/' | relative_url }}">
@@ -149,11 +184,46 @@ permalink: /kql-library/tag/windows/
     <p class="kql-lib-query-desc">Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-explorer-launched-download-cradle/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Explorer Launched Download Cradle</span>
+    </a>
+    <p class="kql-lib-query-desc">Fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with URL, encoded or IEX-style command lines.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-image-load-signature-state-per-device/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Image Load Signature State Per Device</span>
+    </a>
+    <p class="kql-lib-query-desc">Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on each device's root store), separating unsigned from no-certificate-record.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-inflated-file-payload-evading-size-based-av-scan/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Inflated File Payload Evading Size Based Av Scan</span>
     </a>
     <p class="kql-lib-query-desc">File downloads anomalously large for their kind — Vidar's null-byte padding trick to slip past AV scanners that skip files above a size ceiling.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-inno-setup-engine-launched-from-temp/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Inno Setup Engine Launched From Temp</span>
+    </a>
+    <p class="kql-lib-query-desc">The Inno Setup engine identified precisely (.tmp image in an is-*.tmp folder with /SL5=), with the original installer's path recovered for pivoting.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-mqtt-c2-reconnection-cadence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Mqtt C2 Reconnection Cadence</span>
+    </a>
+    <p class="kql-lib-query-desc">Periodic reconnection to external brokers (the MQTT C2 shape) measured by the regularity of the reconnect interval, not by port 1883/8883 alone — the port is not the protocol.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nodejs-spawned-by-remote-access-tool/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Nodejs Spawned By Remote Access Tool</span>
+    </a>
+    <p class="kql-lib-query-desc">Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-npm-postinstall-config-modification-no-user-context/' | relative_url }}">
@@ -168,6 +238,20 @@ permalink: /kql-library/tag/windows/
       <span class="kql-lib-query-title">Hunt Npm Postinstall Grandchild Network Payload</span>
     </a>
     <p class="kql-lib-query-desc">npm supply-chain worms where the payload runs two process generations down — 'sins of the grandfather' shape. Traces npm → sh -c → curl.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-screenconnect-client-to-unsanctioned-relay/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Screenconnect Client To Unsanctioned Relay</span>
+    </a>
+    <p class="kql-lib-query-desc">ScreenConnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-softether-vpn-bridge-registry-artifacts/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Softether Vpn Bridge Registry Artifacts</span>
+    </a>
+    <p class="kql-lib-query-desc">SoftEther VPN bridge artifacts that survive a rebrand: the SEVPNBRIDGE service and SoftEther registry paths, with the service binary read from ImagePath.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/how-many-times-does-this-eventid-fire-from-this-machine/' | relative_url }}">

@@ -1,0 +1,20 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Fallback for tenants without registry telemetry: download-cradle interpreters launched by
+// explorer.exe with URL, encoded or IEX-style command lines.
+// Source: KQL Detection of the Week: Your Detection Is Looking For a Process That Never Existed (2026-11-02) — https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/
+// Tactics: Execution
+// Techniques: T1204.004, T1059.001
+// Platforms: Windows
+// Data: DeviceProcessEvents
+
+DeviceProcessEvents
+| where Timestamp >= ago(1d)
+| where InitiatingProcessFileName =~ "explorer.exe"
+| where FileName in~ ("powershell.exe", "pwsh.exe", "mshta.exe", "cmd.exe",
+                      "wscript.exe", "cscript.exe", "rundll32.exe",
+                      "msiexec.exe", "curl.exe", "conhost.exe")
+| where ProcessCommandLine matches regex
+    @"(?i)(https?://|frombase64|\biex\b|invoke-expression|downloadstring|\birm\b|\biwr\b|-e(nc(odedcommand)?)?\s)"
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine,
+          ProcessId, ProcessCreationTime, SHA256
+| order by Timestamp desc

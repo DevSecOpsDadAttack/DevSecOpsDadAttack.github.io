@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Syslog"
-subtitle: "Data Source — 3 queries"
+subtitle: "Data Source — 7 queries"
 permalink: /kql-library/tag/syslog/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/syslog/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Data Source</p>
   <h2>Syslog</h2>
-  <p>3 queries tagged with this data source.
+  <p>7 queries tagged with this data source.
   </p>
 </section>
 
@@ -23,6 +23,13 @@ permalink: /kql-library/tag/syslog/
     <p class="kql-lib-query-desc">Successful SSH login against a host that just weathered a distributed brute-force campaign. Pair with the Act-I hunt to know if the lightning hit anything.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Vcenter Auth Bypass Appliance Log Chain</span>
+    </a>
+    <p class="kql-lib-query-desc">vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/cost-and-ingest/cost-of-syslog-events-by-severity/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Cost &amp; Ingest / Cost By Eventid</span>
       <span class="kql-lib-query-title">Cost Of Syslog Events By Severity</span>
@@ -30,10 +37,31 @@ permalink: /kql-library/tag/syslog/
     <p class="kql-lib-query-desc">Cost of Syslog events grouped by severity level.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-cisco-ios-xe-webui-implant-sequence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Cisco Ios Xe Webui Implant Sequence</span>
+    </a>
+    <p class="kql-lib-query-desc">Cisco IOS XE web UI implant stages from device syslog: privilege configuration, web UI login, and an unexpected file installed through the web UI.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-distributed-ssh-brute-force-per-target/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Distributed Ssh Brute Force Per Target</span>
     </a>
     <p class="kql-lib-query-desc">SSH brute-force hunt that pivots on the target host, not the source IP — catches distributed attacks that stay under per-source thresholds by using thousands of IPs.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nginx-worker-connections-warning-with-worker-exits/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Nginx Worker Connections Warning With Worker Exits</span>
+    </a>
+    <p class="kql-lib-query-desc">NGINX worker_connections exhaustion warnings as the lead, with worker exits in the same window as context — not crash signatures alone.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-zimbra-cross-mailbox-impersonation/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Zimbra Cross Mailbox Impersonation</span>
+    </a>
+    <p class="kql-lib-query-desc">Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). Relies on aname= being logged; confirm in a lab first.</p>
   </li>
 </ul>

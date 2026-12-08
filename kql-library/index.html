@@ -21,13 +21,13 @@ js:
   Microsoft Sentinel, Defender XDR, or Log Analytics. Grouped by what they answer,
   each one shipped with the description of when to reach for it.</p>
   <p class="kql-lib-hero-counts">
-    <span><strong>107</strong>&nbsp;Queries</span>
+    <span><strong>137</strong>&nbsp;Queries</span>
     <span aria-hidden="true">·</span>
-    <span><strong>19</strong>&nbsp;Analytics&nbsp;Rules</span>
+    <span><strong>26</strong>&nbsp;Analytics&nbsp;Rules</span>
     <span aria-hidden="true">·</span>
-    <span><strong>32</strong>&nbsp;Hunts</span>
+    <span><strong>53</strong>&nbsp;Hunts</span>
     <span aria-hidden="true">·</span>
-    <span class="kql-lib-hero-count-dd"><i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;<strong>82</strong>&nbsp;Deep&nbsp;Dives</span>
+    <span class="kql-lib-hero-count-dd"><i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;<strong>112</strong>&nbsp;Deep&nbsp;Dives</span>
   </p>
 </section>
 
@@ -38,7 +38,7 @@ js:
     type="search"
     id="kql-lib-search"
     class="tag-filter-input kql-lib-search"
-    placeholder="Search 107 queries by title, description, or category…"
+    placeholder="Search 137 queries by title, description, or category…"
     aria-label="Search KQL queries">
   <p class="kql-lib-hint" id="kql-lib-hint">
     Type to search all queries, or pick a category below.
@@ -49,7 +49,7 @@ js:
   <a class="kql-lib-cat-card" href="{{ '/kql-library/analytics-rules/' | relative_url }}">
     <span class="kql-lib-cat-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
     <span class="kql-lib-cat-title">Analytics Rules</span>
-    <span class="kql-lib-cat-count">19 queries</span>
+    <span class="kql-lib-cat-count">26 queries</span>
     <span class="kql-lib-cat-desc">Queries designed (or used) as the body of a Sentinel Analytics Rule — they're written to produce discrete detection events on a schedule rather than to be run interactively.</span>
   </a>
   <a class="kql-lib-cat-card" href="{{ '/kql-library/cost-and-ingest/' | relative_url }}">
@@ -61,19 +61,19 @@ js:
   <a class="kql-lib-cat-card" href="{{ '/kql-library/email-and-phishing/' | relative_url }}">
     <span class="kql-lib-cat-icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></span>
     <span class="kql-lib-cat-title">Email &amp; Phishing</span>
-    <span class="kql-lib-cat-count">6 queries</span>
+    <span class="kql-lib-cat-count">7 queries</span>
     <span class="kql-lib-cat-desc">Defender for Office 365 queries against `EmailEvents` — phishing volume, malware, and external-account abuse patterns.</span>
   </a>
   <a class="kql-lib-cat-card" href="{{ '/kql-library/health-checks/' | relative_url }}">
     <span class="kql-lib-cat-icon"><i class="fas fa-heart-pulse" aria-hidden="true"></i></span>
     <span class="kql-lib-cat-title">Health Checks</span>
-    <span class="kql-lib-cat-count">2 queries</span>
+    <span class="kql-lib-cat-count">3 queries</span>
     <span class="kql-lib-cat-desc">Meta-queries about the workspace itself — is your detection stack actually working, and what's it firing on?</span>
   </a>
   <a class="kql-lib-cat-card" href="{{ '/kql-library/hunting/' | relative_url }}">
     <span class="kql-lib-cat-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
     <span class="kql-lib-cat-title">Hunting</span>
-    <span class="kql-lib-cat-count">32 queries</span>
+    <span class="kql-lib-cat-count">53 queries</span>
     <span class="kql-lib-cat-desc">Ad-hoc investigative queries. These aren't packaged as Sentinel Analytics Rules — they're the "let me pull on this thread" queries you reach for during triage, incident response, or when a stakeholder asks a specific question.</span>
   </a>
   <a class="kql-lib-cat-card" href="{{ '/kql-library/identity/' | relative_url }}">
@@ -134,6 +134,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">AutoGen Studio-hosted AI agent taking code-execution or sensitive-tool actions outside its baseline set — the 'AutoJack' agent-abuse shape.</p>
   </li>
+  <li class="kql-lib-result" data-title="detect azure destructive operations by workload identity" data-desc="storm-3168-style azure destruction: bulk delete, lock removal and recovery-inhibiting operations by one identity, classified by the arm operation's verb segment and counting failed attempts as intent." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="impact impact t1485 t1485 t1490 t1490 storm-3168 storm-3168 azure azure azureactivity azureactivity deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-azure-destructive-operations-by-workload-identity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Azure Destructive Operations By Workload Identity</span>
+    </a>
+    <p class="kql-lib-result-desc">Storm-3168-style Azure destruction: bulk delete, lock removal and recovery-inhibiting operations by one identity, classified by the ARM operation's verb segment and counting failed attempts as intent.</p>
+  </li>
   <li class="kql-lib-result" data-title="detect ci build egress to first seen domain" data-desc="ci/cd build process reaching out to a domain never seen from your build fleet before — 'the build that called a stranger.'" data-cat="analytics rules" data-catslug="analytics-rules" data-tags="command-and-control command and control exfiltration exfiltration t1071-001 t1071.001 t1567 t1567 linux linux azure azure devicenetworkevents devicenetworkevents azurediagnostics azurediagnostics deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/analytics-rules/detect-ci-build-egress-to-first-seen-domain/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
@@ -141,6 +149,14 @@ js:
       <span class="kql-lib-result-title">Detect Ci Build Egress To First Seen Domain</span>
     </a>
     <p class="kql-lib-result-desc">CI/CD build process reaching out to a domain never seen from your build fleet before — 'the build that called a stranger.'</p>
+  </li>
+  <li class="kql-lib-result" data-title="detect clickfix runmru paste then explorer launch" data-desc="clickfix: a command written to the run dialog's runmru key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="execution execution t1204-004 t1204.004 t1059-001 t1059.001 t1059-003 t1059.003 windows windows deviceregistryevents deviceregistryevents deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-clickfix-runmru-paste-then-explorer-launch/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Clickfix Runmru Paste Then Explorer Launch</span>
+    </a>
+    <p class="kql-lib-result-desc">ClickFix: a command written to the Run dialog's RunMRU key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser.</p>
   </li>
   <li class="kql-lib-result" data-title="detect diagnostic deletion then tenant activity same session" data-desc="enhanced log-suppression sequence detection that further requires the follow-on activity to share the same calleripaddress — same session, not just same identity." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="defense-evasion defense evasion t1562-008 t1562.008 azure azure azureactivity azureactivity deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/analytics-rules/detect-diagnostic-deletion-then-tenant-activity-same-session/' | relative_url }}">
@@ -174,6 +190,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">Excel loading an XLL add-in that then spawns a shell or beacons out — the spreadsheet-as-shell malware delivery vector.</p>
   </li>
+  <li class="kql-lib-result" data-title="detect identity attack chain risky signin to persistence" data-desc="identity attack chain scored as one row per user: a risky sign-in, then mfa/passkey registration, app consent and sharepoint access that follow it. severity from how many branches the user reached, not three separate alerts." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="persistence persistence discovery discovery collection collection t1098-001 t1098.001 t1087-004 t1087.004 t1213-002 t1213.002 azure-ad azure ad office-365 office 365 signinlogs signinlogs auditlogs auditlogs officeactivity officeactivity deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Identity Attack Chain Risky Signin To Persistence</span>
+    </a>
+    <p class="kql-lib-result-desc">Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts.</p>
+  </li>
   <li class="kql-lib-result" data-title="detect nextjs middleware authorization bypass" data-desc="next.js middleware authorization-bypass pattern — successful requests to authenticated routes without going through the expected auth path." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="initial-access initial access defense-evasion defense evasion t1190 t1190 t1550 t1550 web web linux linux im-websession _im_websession commonsecuritylog commonsecuritylog deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/analytics-rules/detect-nextjs-middleware-authorization-bypass/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
@@ -190,6 +214,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">OAuth token used from a country the user has never signed in from — ToddyCat/Umbrij downstream shape where the token itself is the payload.</p>
   </li>
+  <li class="kql-lib-result" data-title="detect password spray then primary auth success" data-desc="password spray against entra id followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating ip." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="credential-access credential access initial-access initial access t1110-003 t1110.003 t1078-004 t1078.004 azure-ad azure ad signinlogs signinlogs deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-password-spray-then-primary-auth-success/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Password Spray Then Primary Auth Success</span>
+    </a>
+    <p class="kql-lib-result-desc">Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.</p>
+  </li>
   <li class="kql-lib-result" data-title="detect peoplesoft process spawning unexpected shell" data-desc="oracle peoplesoft server processes (psadmin, psappsrv, java) spawning cmd, bash, whoami, curl, or net — post-exploitation shape of a peoplesoft rce." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="execution execution initial-access initial access t1190 t1190 t1059 t1059 linux linux windows windows deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/analytics-rules/detect-peoplesoft-process-spawning-unexpected-shell/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
@@ -205,6 +237,22 @@ js:
       <span class="kql-lib-result-title">Detect Remote Shell Command Arrival Over Wire</span>
     </a>
     <p class="kql-lib-result-desc">Shell command that arrived over the network — outbound-then-inbound-executed script pattern uncommon in legitimate remote code execution.</p>
+  </li>
+  <li class="kql-lib-result" data-title="detect service principal new location and graph activity" data-desc="an app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into microsoft graph to see what it did." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="initial-access initial access persistence persistence t1078-004 t1078.004 azure-ad azure ad aadserviceprincipalsigninlogs aadserviceprincipalsigninlogs microsoftgraphactivitylogs microsoftgraphactivitylogs auditlogs auditlogs deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-service-principal-new-location-and-graph-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Service Principal New Location And Graph Activity</span>
+    </a>
+    <p class="kql-lib-result-desc">An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.</p>
+  </li>
+  <li class="kql-lib-result" data-title="detect sharepoint server exploit request then host activity" data-desc="on-premises sharepoint server exploitation (toolshell) seen where it lands: the request in the farm's iis log, then process and file activity on that host afterward." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="initial-access initial access persistence persistence t1190 t1190 t1505-003 t1505.003 storm-2603 storm-2603 windows windows w3ciislog w3ciislog deviceprocessevents deviceprocessevents devicefileevents devicefileevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Sharepoint Server Exploit Request Then Host Activity</span>
+    </a>
+    <p class="kql-lib-result-desc">On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward.</p>
   </li>
   <li class="kql-lib-result" data-title="detect sharepoint toolshell rce encoded command" data-desc="sharepoint toolshell rce: encoded powershell arriving via sharepoint worker processes. multi-token needles (`certutil -decode`) need `contains`, not `has_any`." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="execution execution defense-evasion defense evasion t1190 t1190 t1059-001 t1059.001 t1027-004 t1027.004 toolshell toolshell windows windows microsoft-365 microsoft 365 deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-toolshell-rce-encoded-command/' | relative_url }}">
@@ -245,6 +293,14 @@ js:
       <span class="kql-lib-result-title">Detect Unsigned Dll Load Verified Signing State</span>
     </a>
     <p class="kql-lib-result-desc">Unsigned DLL loads, using IsSigned/SigningStatus rather than treating an empty SHA256 as unsigned (the field is documented as usually-populated, not always).</p>
+  </li>
+  <li class="kql-lib-result" data-title="detect vcenter auth bypass appliance log chain" data-desc="vcenter cve-2026-123890 from the appliance's own logs in syslog: the grant, what followed it, and the chain even when its first link is missing." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="initial-access initial access persistence persistence privilege-escalation privilege escalation t1190 t1190 t1136-001 t1136.001 t1548-003 t1548.003 t1552-004 t1552.004 vmware vmware syslog syslog deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Detect Vcenter Auth Bypass Appliance Log Chain</span>
+    </a>
+    <p class="kql-lib-result-desc">vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing.</p>
   </li>
   <li class="kql-lib-result" data-title="detect vpn session without prior authentication" data-desc="pan-os globalprotect vpn sessions established without a matching auth event in the preceding 5 minutes — the shape of cve-2026-0257. uses windowed leftouter, not range-predicate leftanti." data-cat="analytics rules" data-catslug="analytics-rules" data-tags="defense-evasion defense evasion initial-access initial access t1556 t1556 t1078 t1078 network network commonsecuritylog commonsecuritylog deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/analytics-rules/detect-vpn-session-without-prior-authentication/' | relative_url }}">
@@ -509,6 +565,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">Employees using Outlook on corporate machines to send email via third-party SMTP servers, with attachments — a common data-exfiltration pattern.</p>
   </li>
+  <li class="kql-lib-result" data-title="hunt brand spoofing header from vs envelope sender" data-desc="brand spoofing where the sender the user sees (header from, p2) names a protected brand but the authenticated envelope sender (p1) doesn't." data-cat="email &amp; phishing" data-catslug="email-and-phishing" data-tags="defense-evasion defense evasion t1656 t1656 office-365 office 365 emailevents emailevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/email-and-phishing/hunt-brand-spoofing-header-from-vs-envelope-sender/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Email &amp; Phishing</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Brand Spoofing Header From Vs Envelope Sender</span>
+    </a>
+    <p class="kql-lib-result-desc">Brand spoofing where the sender the user sees (header From, P2) names a protected brand but the authenticated envelope sender (P1) doesn't.</p>
+  </li>
   <li class="kql-lib-result" data-title="top blocked malware email events" data-desc="top blocked malware email events. does what it says on the tin." data-cat="email &amp; phishing" data-catslug="email-and-phishing" data-tags="initial-access initial access t1566-001 t1566.001 microsoft-365 microsoft 365 emailevents emailevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/email-and-phishing/top-blocked-malware-email-events/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Email &amp; Phishing</span>
@@ -556,12 +620,44 @@ js:
     </a>
     <p class="kql-lib-result-desc">Analytics Rules that ran successfully in the last 90 days but never produced an alert — candidates for review or tuning.</p>
   </li>
+  <li class="kql-lib-result" data-title="column population check" data-desc="how populated every column in a table actually is in your workspace — the check to run before a detection filters on a field, and again after an agent upgrade." data-cat="health checks" data-catslug="health-checks" data-tags="devicenetworkevents devicenetworkevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/health-checks/column-population-check/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Health Checks</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Column Population Check</span>
+    </a>
+    <p class="kql-lib-result-desc">How populated every column in a table actually is in your workspace — the check to run before a detection filters on a field, and again after an agent upgrade.</p>
+  </li>
   <li class="kql-lib-result" data-title="top 10 alerts" data-desc="top 10 alert names over 90 days with percentage of total and color-coded impact level (high / moderate / low)." data-cat="health checks" data-catslug="health-checks" data-tags="microsoft-sentinel microsoft sentinel securityalert securityalert ">
     <a href="{{ '/kql-library/health-checks/top-10-alerts/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Health Checks</span>
       <span class="kql-lib-result-title">Top 10 Alerts</span>
     </a>
     <p class="kql-lib-result-desc">Top 10 alert names over 90 days with percentage of total and color-coded impact level (High / Moderate / Low).</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt adcs certificate requests from event xml" data-desc="ad cs certificate requests (4886/4887) with requester, subject and template read from the event xml, not from the rendered message text." data-cat="hunting" data-catslug="hunting" data-tags="credential-access credential access t1649 t1649 windows windows securityevent securityevent deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-certificate-requests-from-event-xml/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Adcs Certificate Requests From Event Xml</span>
+    </a>
+    <p class="kql-lib-result-desc">AD CS certificate requests (4886/4887) with Requester, Subject and template read from the event XML, not from the rendered message text.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt adcs web enrollment by machine account" data-desc="machine accounts posting to ad cs web enrollment (/certsrv/) — consistent with esc8 ntlm relay, from the ca's own iis log." data-cat="hunting" data-catslug="hunting" data-tags="credential-access credential access t1649 t1649 windows windows w3ciislog w3ciislog deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-web-enrollment-by-machine-account/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Adcs Web Enrollment By Machine Account</span>
+    </a>
+    <p class="kql-lib-result-desc">Machine accounts posting to AD CS web enrollment (/certsrv/) — consistent with ESC8 NTLM relay, from the CA's own IIS log.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt ascii smuggling unicode tag block email subject" data-desc="ascii smuggling and invisible-character obfuscation in inbound email subjects, classified by unicode code-point range instead of a character list, with hidden tag-block text decoded back to readable ascii." data-cat="hunting" data-catslug="hunting" data-tags="defense-evasion defense evasion t1027 t1027 office-365 office 365 officeactivity officeactivity deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-ascii-smuggling-unicode-tag-block-email-subject/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Ascii Smuggling Unicode Tag Block Email Subject</span>
+    </a>
+    <p class="kql-lib-result-desc">ASCII smuggling and invisible-character obfuscation in inbound email subjects, classified by Unicode code-point range instead of a character list, with hidden tag-block text decoded back to readable ASCII.</p>
   </li>
   <li class="kql-lib-result" data-title="hunt azure diagnostic setting deletions" data-desc="deletions of azure diagnostic settings — the moment an attacker turns off logging (t1562.008). step 1 of a two-step sequence." data-cat="hunting" data-catslug="hunting" data-tags="defense-evasion defense evasion t1562-008 t1562.008 azure azure azureactivity azureactivity deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-azure-diagnostic-setting-deletions/' | relative_url }}">
@@ -579,6 +675,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">C2 traffic hidden inside blockchain-RPC calls to public utilities (QuickNode, Alchemy) — 'the dead drop is a public utility.'</p>
   </li>
+  <li class="kql-lib-result" data-title="hunt bulk account creation then credential issuance" data-desc="llm credential farming: bulk account creation from one source followed quickly by api key or credential issuance on the new accounts, covering both same-actor and handoff paths." data-cat="hunting" data-catslug="hunting" data-tags="persistence persistence t1136 t1136 t1098 t1098 azure-ad azure ad auditlogs auditlogs deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-bulk-account-creation-then-credential-issuance/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Bulk Account Creation Then Credential Issuance</span>
+    </a>
+    <p class="kql-lib-result-desc">LLM credential farming: bulk account creation from one source followed quickly by API key or credential issuance on the new accounts, covering both same-actor and handoff paths.</p>
+  </li>
   <li class="kql-lib-result" data-title="hunt c2 beacon by connection window rhythm" data-desc="low-and-slow c2 beacon hunt that counts distinct hourly time windows a process was connected in — not raw connection volume." data-cat="hunting" data-catslug="hunting" data-tags="command-and-control command and control t1071 t1071 t1029 t1029 argamal argamal windows windows devicenetworkevents devicenetworkevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-c2-beacon-by-connection-window-rhythm/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
@@ -595,6 +699,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">Endpoint-side hunt for Project CAV3RN's local file artifact (`logAzure.txt` and family) — config persistence written by the module.</p>
   </li>
+  <li class="kql-lib-result" data-title="hunt cisco ios xe webui implant sequence" data-desc="cisco ios xe web ui implant stages from device syslog: privilege configuration, web ui login, and an unexpected file installed through the web ui." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access persistence persistence t1190 t1190 t1505-003 t1505.003 network network syslog syslog deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-cisco-ios-xe-webui-implant-sequence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Cisco Ios Xe Webui Implant Sequence</span>
+    </a>
+    <p class="kql-lib-result-desc">Cisco IOS XE web UI implant stages from device syslog: privilege configuration, web UI login, and an unexpected file installed through the web UI.</p>
+  </li>
   <li class="kql-lib-result" data-title="hunt cloud metadata ssrf normalized forms" data-desc="cloud instance-metadata ssrf across every string-form the attacker can write — dotted, dotless, octal, hex, ipv6, dashed hostnames, encoded slashes. normalizes before matching." data-cat="hunting" data-catslug="hunting" data-tags="credential-access credential access discovery discovery defense-evasion defense evasion t1552-005 t1552.005 t1027 t1027 multi-cloud multi-cloud web web commonsecuritylog commonsecuritylog im-websession _im_websession deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-cloud-metadata-ssrf-normalized-forms/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
@@ -610,6 +722,22 @@ js:
       <span class="kql-lib-result-title">Hunt Cloud Storage Bucket Lookalike References</span>
     </a>
     <p class="kql-lib-result-desc">References to cloud storage buckets whose names are lookalikes of your real ones — homoglyphs, dashes-for-underscores, plausibly-typosquatted variants.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt compromised python package and pth startup hook" data-desc="known-bad litellm releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access persistence persistence t1195-001 t1195.001 t1546-018 t1546.018 linux linux windows windows macos macos devicefileevents devicefileevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-compromised-python-package-and-pth-startup-hook/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Compromised Python Package And Pth Startup Hook</span>
+    </a>
+    <p class="kql-lib-result-desc">Known-bad LiteLLM releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt container exec shell via containerd shim" data-desc="interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival after the container's entrypoint, with repeating liveness probes excluded." data-cat="hunting" data-catslug="hunting" data-tags="execution execution t1609 t1609 linux linux deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-container-exec-shell-via-containerd-shim/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Container Exec Shell Via Containerd Shim</span>
+    </a>
+    <p class="kql-lib-result-desc">Interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival after the container's entrypoint, with repeating liveness probes excluded.</p>
   </li>
   <li class="kql-lib-result" data-title="hunt credential compromise signin audit alert three table" data-desc="three-table credential-compromise chain: joins risky sign-ins, audit follow-up, and downstream securityalert on the same user." data-cat="hunting" data-catslug="hunting" data-tags="credential-access credential access initial-access initial access t1078 t1078 t1110 t1110 entra-id entra id microsoft-365 microsoft 365 signinlogs signinlogs auditlogs auditlogs securityalert securityalert deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-credential-compromise-signin-audit-alert-three-table/' | relative_url }}">
@@ -643,6 +771,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.</p>
   </li>
+  <li class="kql-lib-result" data-title="hunt explorer launched download cradle" data-desc="fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with url, encoded or iex-style command lines." data-cat="hunting" data-catslug="hunting" data-tags="execution execution t1204-004 t1204.004 t1059-001 t1059.001 windows windows deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-explorer-launched-download-cradle/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Explorer Launched Download Cradle</span>
+    </a>
+    <p class="kql-lib-result-desc">Fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with URL, encoded or IEX-style command lines.</p>
+  </li>
   <li class="kql-lib-result" data-title="hunt first time admin operation user baseline" data-desc="baselines identities that have ever executed admin operations, then alerts when an account outside that set succeeds — 'the admin who has never administered.'" data-cat="hunting" data-catslug="hunting" data-tags="privilege-escalation privilege escalation persistence persistence t1078 t1078 t1098 t1098 microsoft-365 microsoft 365 sharepoint sharepoint officeactivity officeactivity deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-first-time-admin-operation-user-baseline/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
@@ -651,6 +787,14 @@ js:
     </a>
     <p class="kql-lib-result-desc">Baselines identities that have ever executed admin operations, then alerts when an account outside that set succeeds — 'the admin who has never administered.'</p>
   </li>
+  <li class="kql-lib-result" data-title="hunt image load signature state per device" data-desc="signing state for loaded images resolved per device from devicefilecertificateinfo (trust depends on each device's root store), separating unsigned from no-certificate-record." data-cat="hunting" data-catslug="hunting" data-tags="defense-evasion defense evasion t1574-002 t1574.002 windows windows deviceimageloadevents deviceimageloadevents devicefilecertificateinfo devicefilecertificateinfo deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-image-load-signature-state-per-device/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Image Load Signature State Per Device</span>
+    </a>
+    <p class="kql-lib-result-desc">Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on each device's root store), separating unsigned from no-certificate-record.</p>
+  </li>
   <li class="kql-lib-result" data-title="hunt inflated file payload evading size based av scan" data-desc="file downloads anomalously large for their kind — vidar's null-byte padding trick to slip past av scanners that skip files above a size ceiling." data-cat="hunting" data-catslug="hunting" data-tags="defense-evasion defense evasion t1027-001 t1027.001 vidar-stealer vidar stealer windows windows devicefileevents devicefileevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-inflated-file-payload-evading-size-based-av-scan/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
@@ -658,6 +802,30 @@ js:
       <span class="kql-lib-result-title">Hunt Inflated File Payload Evading Size Based Av Scan</span>
     </a>
     <p class="kql-lib-result-desc">File downloads anomalously large for their kind — Vidar's null-byte padding trick to slip past AV scanners that skip files above a size ceiling.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt inno setup engine launched from temp" data-desc="the inno setup engine identified precisely (.tmp image in an is-*.tmp folder with /sl5=), with the original installer's path recovered for pivoting." data-cat="hunting" data-catslug="hunting" data-tags="execution execution t1204-002 t1204.002 windows windows deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-inno-setup-engine-launched-from-temp/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Inno Setup Engine Launched From Temp</span>
+    </a>
+    <p class="kql-lib-result-desc">The Inno Setup engine identified precisely (.tmp image in an is-*.tmp folder with /SL5=), with the original installer's path recovered for pivoting.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt linux executed then unlinked binary by location" data-desc="linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion." data-cat="hunting" data-catslug="hunting" data-tags="defense-evasion defense evasion execution execution t1070-004 t1070.004 t1036-005 t1036.005 t1059-004 t1059.004 linux linux devicefileevents devicefileevents deviceprocessevents deviceprocessevents devicenetworkevents devicenetworkevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-linux-executed-then-unlinked-binary-by-location/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Linux Executed Then Unlinked Binary By Location</span>
+    </a>
+    <p class="kql-lib-result-desc">Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt linux file written then passed to shell" data-desc="a file written to disk and handed to a shell by path within a minute — the dropper step identified by how the file was used, not by a .sh extension." data-cat="hunting" data-catslug="hunting" data-tags="execution execution t1059-004 t1059.004 linux linux deviceprocessevents deviceprocessevents devicefileevents devicefileevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-linux-file-written-then-passed-to-shell/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Linux File Written Then Passed To Shell</span>
+    </a>
+    <p class="kql-lib-result-desc">A file written to disk and handed to a shell by path within a minute — the dropper step identified by how the file was used, not by a .sh extension.</p>
   </li>
   <li class="kql-lib-result" data-title="hunt linux process argv0 vs executable mismatch" data-desc="linux processes where argv[0] doesn't match the actual binary that was executed — a process wearing another process's name tag." data-cat="hunting" data-catslug="hunting" data-tags="defense-evasion defense evasion t1036-005 t1036.005 linux linux deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-linux-process-argv0-vs-executable-mismatch/' | relative_url }}">
@@ -674,6 +842,30 @@ js:
       <span class="kql-lib-result-title">Hunt Metadata IP Any Encoded Form Inspecting DNS Answer</span>
     </a>
     <p class="kql-lib-result-desc">Inspects what DNS actually resolved to (the Answer field), not what the caller wrote — catches every obfuscated string form of the metadata IPs at the resolver level.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt mqtt c2 reconnection cadence" data-desc="periodic reconnection to external brokers (the mqtt c2 shape) measured by the regularity of the reconnect interval, not by port 1883/8883 alone — the port is not the protocol." data-cat="hunting" data-catslug="hunting" data-tags="command-and-control command and control t1071 t1071 t1090 t1090 windows windows linux linux devicenetworkevents devicenetworkevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-mqtt-c2-reconnection-cadence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Mqtt C2 Reconnection Cadence</span>
+    </a>
+    <p class="kql-lib-result-desc">Periodic reconnection to external brokers (the MQTT C2 shape) measured by the regularity of the reconnect interval, not by port 1883/8883 alone — the port is not the protocol.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt nginx worker connections warning with worker exits" data-desc="nginx worker_connections exhaustion warnings as the lead, with worker exits in the same window as context — not crash signatures alone." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access t1190 t1190 linux linux syslog syslog deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-nginx-worker-connections-warning-with-worker-exits/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Nginx Worker Connections Warning With Worker Exits</span>
+    </a>
+    <p class="kql-lib-result-desc">NGINX worker_connections exhaustion warnings as the lead, with worker exits in the same window as context — not crash signatures alone.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt nodejs spawned by remote access tool" data-desc="node.js started under a remote-access tool parent, followed to its outbound connections by process instance (deviceid + processuniqueid), not by devicename alone." data-cat="hunting" data-catslug="hunting" data-tags="command-and-control command and control execution execution t1219 t1219 t1059 t1059 windows windows deviceprocessevents deviceprocessevents devicenetworkevents devicenetworkevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-nodejs-spawned-by-remote-access-tool/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Nodejs Spawned By Remote Access Tool</span>
+    </a>
+    <p class="kql-lib-result-desc">Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.</p>
   </li>
   <li class="kql-lib-result" data-title="hunt npm postinstall config modification no user context" data-desc="npm postinstall/lifecycle scripts that modified config without a corresponding interactive user command — asyncapi-shaped supply-chain compromise." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access execution execution persistence persistence t1195-002 t1195.002 t1546 t1546 asyncapi asyncapi linux linux windows windows deviceprocessevents deviceprocessevents devicefileevents devicefileevents deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-npm-postinstall-config-modification-no-user-context/' | relative_url }}">
@@ -699,6 +891,38 @@ js:
     </a>
     <p class="kql-lib-result-desc">Project CAV3RN's Outlook calendar C2 — standing meetings scheduled decades in the future in fixed low-attention windows, carrying operator-agent traffic in the event body.</p>
   </li>
+  <li class="kql-lib-result" data-title="hunt screenconnect client to unsanctioned relay" data-desc="screenconnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name." data-cat="hunting" data-catslug="hunting" data-tags="command-and-control command and control t1219 t1219 windows windows deviceprocessevents deviceprocessevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-screenconnect-client-to-unsanctioned-relay/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Screenconnect Client To Unsanctioned Relay</span>
+    </a>
+    <p class="kql-lib-result-desc">ScreenConnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt service principal arm token from new ip" data-desc="service principals obtaining azure resource manager tokens from an ip not seen for that app in the prior 30 days — the closest defender-side view of arm reads that azureactivity never records." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access persistence persistence t1078-004 t1078.004 storm-3168 storm-3168 azure azure azure-ad azure ad aadserviceprincipalsigninlogs aadserviceprincipalsigninlogs deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-arm-token-from-new-ip/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Service Principal Arm Token From New IP</span>
+    </a>
+    <p class="kql-lib-result-desc">Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt service principal new to microsoft graph" data-desc="service principals calling microsoft graph for the first time, baselined against the same resource so long-lived apps that just started using graph aren't dropped." data-cat="hunting" data-catslug="hunting" data-tags="command-and-control command and control t1102-002 t1102.002 azure-ad azure ad aadserviceprincipalsigninlogs aadserviceprincipalsigninlogs deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-service-principal-new-to-microsoft-graph/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Service Principal New To Microsoft Graph</span>
+    </a>
+    <p class="kql-lib-result-desc">Service principals calling Microsoft Graph for the first time, baselined against the same resource so long-lived apps that just started using Graph aren't dropped.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt softether vpn bridge registry artifacts" data-desc="softether vpn bridge artifacts that survive a rebrand: the sevpnbridge service and softether registry paths, with the service binary read from imagepath." data-cat="hunting" data-catslug="hunting" data-tags="persistence persistence t1543-003 t1543.003 webworm webworm windows windows deviceregistryevents deviceregistryevents deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-softether-vpn-bridge-registry-artifacts/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Softether Vpn Bridge Registry Artifacts</span>
+    </a>
+    <p class="kql-lib-result-desc">SoftEther VPN bridge artifacts that survive a rebrand: the SEVPNBRIDGE service and SoftEther registry paths, with the service binary read from ImagePath.</p>
+  </li>
   <li class="kql-lib-result" data-title="hunt suspicious user consented oauth app grants" data-desc="'the backdoor you approved yourself' — oauth application consents granting broad graph permissions to unfamiliar apps. focuses on consent events, not the logins that follow." data-cat="hunting" data-catslug="hunting" data-tags="persistence persistence privilege-escalation privilege escalation t1550-001 t1550.001 t1098-003 t1098.003 entra-id entra id microsoft-365 microsoft 365 auditlogs auditlogs deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/hunt-suspicious-user-consented-oauth-app-grants/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
@@ -714,6 +938,22 @@ js:
       <span class="kql-lib-result-title">Hunt Teams Phishing Then Suspicious Login Correlation</span>
     </a>
     <p class="kql-lib-result-desc">Teams phishing messages correlated with subsequent suspicious sign-ins for the same recipient — deals with ExternalAccess not being populated by falling back to sender-domain-outside-org.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt vcenter directory service traffic from unexpected networks" data-desc="traffic to vcenter's directory service (vmdir) ports from networks that aren't supposed to reach it, using the appliance documentation's ports." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access t1190 t1190 vmware vmware network network commonsecuritylog commonsecuritylog deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-vcenter-directory-service-traffic-from-unexpected-networks/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Vcenter Directory Service Traffic From Unexpected Networks</span>
+    </a>
+    <p class="kql-lib-result-desc">Traffic to vCenter's directory service (vmdir) ports from networks that aren't supposed to reach it, using the appliance documentation's ports.</p>
+  </li>
+  <li class="kql-lib-result" data-title="hunt zimbra cross mailbox impersonation" data-desc="zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). relies on aname= being logged; confirm in a lab first." data-cat="hunting" data-catslug="hunting" data-tags="initial-access initial access t1656 t1656 linux linux syslog syslog deep-dive deep dive " data-deepdive="1">
+    <a href="{{ '/kql-library/hunting/hunt-zimbra-cross-mailbox-impersonation/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-deep-dive-mini" title="Deep Dive available"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="kql-lib-result-title">Hunt Zimbra Cross Mailbox Impersonation</span>
+    </a>
+    <p class="kql-lib-result-desc">Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). Relies on aname= being logged; confirm in a lab first.</p>
   </li>
   <li class="kql-lib-result" data-title="how many times does this eventid fire from this machine" data-desc="count of a specific event id from a specific machine, bucketed daily and rendered as a column chart." data-cat="hunting eventid forensics" data-catslug="hunting" data-tags="discovery discovery windows windows securityevent securityevent deep-dive deep dive " data-deepdive="1">
     <a href="{{ '/kql-library/hunting/how-many-times-does-this-eventid-fire-from-this-machine/' | relative_url }}">

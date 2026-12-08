@@ -1,0 +1,22 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on
+// each device's root store), separating unsigned from no-certificate-record.
+// Source: KQL Detection of the Week: Your Detection Is Looking For a Process That Never Existed (2026-11-02) — https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/
+// Tactics: Defense Evasion
+// Techniques: T1574.002
+// Platforms: Windows
+// Data: DeviceImageLoadEvents, DeviceFileCertificateInfo
+
+DeviceImageLoadEvents
+| where Timestamp >= ago(1d)
+| join kind=leftouter (
+    DeviceFileCertificateInfo
+    | where Timestamp >= ago(7d)
+    // Per device: IsTrusted depends on that device's root store.
+    | summarize arg_max(Timestamp, IsSigned, IsTrusted, Signer) by DeviceId, SHA1
+  ) on DeviceId, SHA1
+| extend SignatureState = case(
+      isnull(IsSigned),        "NoCertificateRecord",
+      IsSigned and IsTrusted,  "SignedTrusted",
+      IsSigned,                "SignedUntrusted",
+                               "Unsigned")

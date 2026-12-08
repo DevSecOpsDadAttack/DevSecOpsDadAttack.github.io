@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Defense Evasion"
-subtitle: "MITRE ATT&amp;CK Tactic — 14 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 18 queries"
 permalink: /kql-library/tag/defense-evasion/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/defense-evasion/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Defense Evasion</h2>
-  <p>14 queries tagged with this tactic.
+  <p>18 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0005/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -80,6 +80,20 @@ permalink: /kql-library/tag/defense-evasion/
     <p class="kql-lib-query-desc">PAN-OS GlobalProtect VPN sessions established without a matching auth event in the preceding 5 minutes — the shape of CVE-2026-0257. Uses windowed leftouter, not range-predicate leftanti.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/email-and-phishing/hunt-brand-spoofing-header-from-vs-envelope-sender/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Email &amp; Phishing</span>
+      <span class="kql-lib-query-title">Hunt Brand Spoofing Header From Vs Envelope Sender</span>
+    </a>
+    <p class="kql-lib-query-desc">Brand spoofing where the sender the user sees (header From, P2) names a protected brand but the authenticated envelope sender (P1) doesn't.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-ascii-smuggling-unicode-tag-block-email-subject/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Ascii Smuggling Unicode Tag Block Email Subject</span>
+    </a>
+    <p class="kql-lib-query-desc">ASCII smuggling and invisible-character obfuscation in inbound email subjects, classified by Unicode code-point range instead of a character list, with hidden tag-block text decoded back to readable ASCII.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-azure-diagnostic-setting-deletions/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Azure Diagnostic Setting Deletions</span>
@@ -101,11 +115,25 @@ permalink: /kql-library/tag/defense-evasion/
     <p class="kql-lib-query-desc">Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-image-load-signature-state-per-device/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Image Load Signature State Per Device</span>
+    </a>
+    <p class="kql-lib-query-desc">Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on each device's root store), separating unsigned from no-certificate-record.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-inflated-file-payload-evading-size-based-av-scan/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Inflated File Payload Evading Size Based Av Scan</span>
     </a>
     <p class="kql-lib-query-desc">File downloads anomalously large for their kind — Vidar's null-byte padding trick to slip past AV scanners that skip files above a size ceiling.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-executed-then-unlinked-binary-by-location/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Linux Executed Then Unlinked Binary By Location</span>
+    </a>
+    <p class="kql-lib-query-desc">Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-linux-process-argv0-vs-executable-mismatch/' | relative_url }}">

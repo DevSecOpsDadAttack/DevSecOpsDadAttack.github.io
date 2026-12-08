@@ -48,7 +48,7 @@ js:
     <a class="kql-lib-tag kql-lib-tag-deepdive" href="{{ '/kql-library/tag/deep-dive/' | relative_url }}"><i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive</a>
 </div>
 <div class="kql-lib-query-actions">
-  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/" target="_blank" rel="noopener">
+  <a class="kql-lib-deep-dive-btn" href="https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/" target="_blank" rel="noopener">
     <i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;Deep Dive
   </a>
   <button type="button" class="kql-lib-copy-btn" data-copy-target="kql-code-hunt-cav3rn-endpoint-local-log-file-artifact">
@@ -66,7 +66,7 @@ js:
 // Endpoint side of the CAV3RN detection — hunts for the local file artifact ('logAzure.txt' and
 // family) the module writes for config persistence. Written for the endpoint victim rather than
 // the calendar-hosting tenant.
-// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/
+// Source: KQL Detection of the Week: A Meeting in 2050 (2026-07-27) — https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/
 // Tactics: Persistence, Command and Control
 // Techniques: T1547, T1105
 // Actors: CAV3RN

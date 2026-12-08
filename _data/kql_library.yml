@@ -12,13 +12,27 @@ categories:
         asset_path: analytics-rules/detect-autogen-studio-agent-tool-execution-anomaly.kql
         category_slug: analytics-rules
         deep_dive_url: "https://devsecopsdadattack.com/2026-06-19-KQL-of-the-Week_-The-Attack-That-Stayed-Under-the-Threshold/"
+      - slug: detect-azure-destructive-operations-by-workload-identity
+        title: Detect Azure Destructive Operations By Workload Identity
+        description: "Storm-3168-style Azure destruction: bulk delete, lock removal and recovery-inhibiting operations by one identity, classified by the ARM operation's verb segment and counting failed attempts as intent."
+        file_name: detect-azure-destructive-operations-by-workload-identity.kql
+        asset_path: analytics-rules/detect-azure-destructive-operations-by-workload-identity.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-10-06-KQL-Detection-of-the-Week-The-Activity-Log-Is-Not-The-Activity/"
       - slug: detect-ci-build-egress-to-first-seen-domain
         title: Detect Ci Build Egress To First Seen Domain
         description: "CI/CD build process reaching out to a domain never seen from your build fleet before — 'the build that called a stranger.'"
         file_name: detect-ci-build-egress-to-first-seen-domain.kql
         asset_path: analytics-rules/detect-ci-build-egress-to-first-seen-domain.kql
         category_slug: analytics-rules
-        deep_dive_url: "https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn_t-Bark/"
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn%27t-Bark/"
+      - slug: detect-clickfix-runmru-paste-then-explorer-launch
+        title: Detect Clickfix Runmru Paste Then Explorer Launch
+        description: "ClickFix: a command written to the Run dialog's RunMRU key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser."
+        file_name: detect-clickfix-runmru-paste-then-explorer-launch.kql
+        asset_path: analytics-rules/detect-clickfix-runmru-paste-then-explorer-launch.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
       - slug: detect-diagnostic-deletion-then-tenant-activity-same-session
         title: Detect Diagnostic Deletion Then Tenant Activity Same Session
         description: Enhanced log-suppression sequence detection that further requires the follow-on activity to share the same CallerIpAddress — same session, not just same identity.
@@ -47,6 +61,13 @@ categories:
         asset_path: analytics-rules/detect-excel-xll-addin-spawning-shell-or-network.kql
         category_slug: analytics-rules
         deep_dive_url: "https://devsecopsdadattack.com/2026-07-13-KQL-Detection-of-the-Week_-Nice-Costume_-Wrong-Address/"
+      - slug: detect-identity-attack-chain-risky-signin-to-persistence
+        title: Detect Identity Attack Chain Risky Signin To Persistence
+        description: "Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts."
+        file_name: detect-identity-attack-chain-risky-signin-to-persistence.kql
+        asset_path: analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-09-14-KQL-Detection-of-the-Week-The-Stage-Is-Not-The-Chain/"
       - slug: detect-nextjs-middleware-authorization-bypass
         title: Detect Nextjs Middleware Authorization Bypass
         description: Next.js middleware authorization-bypass pattern — successful requests to authenticated routes without going through the expected auth path.
@@ -61,6 +82,13 @@ categories:
         asset_path: analytics-rules/detect-oauth-token-used-from-novel-country.kql
         category_slug: analytics-rules
         deep_dive_url: "https://devsecopsdadattack.com/2026-07-06-KQL-Detection-of-the-Week_-The-Login-Was-Never-the-Point/"
+      - slug: detect-password-spray-then-primary-auth-success
+        title: Detect Password Spray Then Primary Auth Success
+        description: Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.
+        file_name: detect-password-spray-then-primary-auth-success.kql
+        asset_path: analytics-rules/detect-password-spray-then-primary-auth-success.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/"
       - slug: detect-peoplesoft-process-spawning-unexpected-shell
         title: Detect Peoplesoft Process Spawning Unexpected Shell
         description: Oracle PeopleSoft server processes (psadmin, psappsrv, java) spawning cmd, bash, whoami, curl, or net — post-exploitation shape of a PeopleSoft RCE.
@@ -75,6 +103,20 @@ categories:
         asset_path: analytics-rules/detect-remote-shell-command-arrival-over-wire.kql
         category_slug: analytics-rules
         deep_dive_url: "https://devsecopsdadattack.com/2026-07-06-KQL-Detection-of-the-Week_-The-Login-Was-Never-the-Point/"
+      - slug: detect-service-principal-new-location-and-graph-activity
+        title: Detect Service Principal New Location And Graph Activity
+        description: An app signing in as itself from a new location across every resource, recording which credential was redeemed, then following that token into Microsoft Graph to see what it did.
+        file_name: detect-service-principal-new-location-and-graph-activity.kql
+        asset_path: analytics-rules/detect-service-principal-new-location-and-graph-activity.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/"
+      - slug: detect-sharepoint-server-exploit-request-then-host-activity
+        title: Detect Sharepoint Server Exploit Request Then Host Activity
+        description: "On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward."
+        file_name: detect-sharepoint-server-exploit-request-then-host-activity.kql
+        asset_path: analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/"
       - slug: detect-sharepoint-toolshell-rce-encoded-command
         title: Detect Sharepoint Toolshell Rce Encoded Command
         description: "SharePoint ToolShell RCE: encoded PowerShell arriving via SharePoint worker processes. Multi-token needles (`certutil -decode`) need `contains`, not `has_any`."
@@ -88,7 +130,7 @@ categories:
         file_name: detect-smartconnect-session-without-signin.kql
         asset_path: analytics-rules/detect-smartconnect-session-without-signin.kql
         category_slug: analytics-rules
-        deep_dive_url: "https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn_t-Bark/"
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn%27t-Bark/"
       - slug: detect-successful-login-following-distributed-ssh-brute-force
         title: Detect Successful Login Following Distributed Ssh Brute Force
         description: Successful SSH login against a host that just weathered a distributed brute-force campaign. Pair with the Act-I hunt to know if the lightning hit anything.
@@ -110,6 +152,13 @@ categories:
         asset_path: analytics-rules/detect-unsigned-dll-load-verified-signing-state.kql
         category_slug: analytics-rules
         deep_dive_url: "https://devsecopsdadattack.com/2026-09-01-KQL-Detection-of-the-Week-The-String-Is-Not-The-Thing/"
+      - slug: detect-vcenter-auth-bypass-appliance-log-chain
+        title: Detect Vcenter Auth Bypass Appliance Log Chain
+        description: "vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing."
+        file_name: detect-vcenter-auth-bypass-appliance-log-chain.kql
+        asset_path: analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain.kql
+        category_slug: analytics-rules
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/"
       - slug: detect-vpn-session-without-prior-authentication
         title: Detect Vpn Session Without Prior Authentication
         description: PAN-OS GlobalProtect VPN sessions established without a matching auth event in the preceding 5 minutes — the shape of CVE-2026-0257. Uses windowed leftouter, not range-predicate leftanti.
@@ -151,7 +200,7 @@ categories:
             category_slug: analytics-rules
             subcategory_slug: password-spray
             subcategory_title: Password Spray
-    query_count: 19
+    query_count: 26
   - slug: cost-and-ingest
     title: "Cost & Ingest"
     icon: fa-coins
@@ -409,6 +458,13 @@ categories:
         file_name: external-email-accounts-synced-to-outlook-sending-attachments.kql
         asset_path: email-and-phishing/external-email-accounts-synced-to-outlook-sending-attachments.kql
         category_slug: email-and-phishing
+      - slug: hunt-brand-spoofing-header-from-vs-envelope-sender
+        title: Hunt Brand Spoofing Header From Vs Envelope Sender
+        description: "Brand spoofing where the sender the user sees (header From, P2) names a protected brand but the authenticated envelope sender (P1) doesn't."
+        file_name: hunt-brand-spoofing-header-from-vs-envelope-sender.kql
+        asset_path: email-and-phishing/hunt-brand-spoofing-header-from-vs-envelope-sender.kql
+        category_slug: email-and-phishing
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/"
       - slug: top-blocked-malware-email-events
         title: Top Blocked Malware Email Events
         description: Top blocked malware email events. Does what it says on the tin.
@@ -445,7 +501,7 @@ categories:
         category_slug: email-and-phishing
         deep_dive_url: "https://www.hanley.cloud/2026-01-31-KQL-Toolbox-6-From-Junk-Clicks-to-Identity-%26-Privilege-Control/"
     subcategories: []
-    query_count: 6
+    query_count: 7
   - slug: health-checks
     title: Health Checks
     icon: fa-heart-pulse
@@ -457,6 +513,13 @@ categories:
         file_name: analytics-rule-health.kql
         asset_path: health-checks/analytics-rule-health.kql
         category_slug: health-checks
+      - slug: column-population-check
+        title: Column Population Check
+        description: How populated every column in a table actually is in your workspace — the check to run before a detection filters on a field, and again after an agent upgrade.
+        file_name: column-population-check.kql
+        asset_path: health-checks/column-population-check.kql
+        category_slug: health-checks
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-07-KQL-Detection-of-the-Week-The-Last-Ledger/"
       - slug: top-10-alerts
         title: Top 10 Alerts
         description: Top 10 alert names over 90 days with percentage of total and color-coded impact level (High / Moderate / Low).
@@ -464,12 +527,33 @@ categories:
         asset_path: health-checks/top-10-alerts.kql
         category_slug: health-checks
     subcategories: []
-    query_count: 2
+    query_count: 3
   - slug: hunting
     title: Hunting
     icon: fa-magnifying-glass
     description: "Ad-hoc investigative queries. These aren't packaged as Sentinel Analytics Rules — they're the \"let me pull on this thread\" queries you reach for during triage, incident response, or when a stakeholder asks a specific question."
     queries:
+      - slug: hunt-adcs-certificate-requests-from-event-xml
+        title: Hunt Adcs Certificate Requests From Event Xml
+        description: AD CS certificate requests (4886/4887) with Requester, Subject and template read from the event XML, not from the rendered message text.
+        file_name: hunt-adcs-certificate-requests-from-event-xml.kql
+        asset_path: hunting/hunt-adcs-certificate-requests-from-event-xml.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
+      - slug: hunt-adcs-web-enrollment-by-machine-account
+        title: Hunt Adcs Web Enrollment By Machine Account
+        description: "Machine accounts posting to AD CS web enrollment (/certsrv/) — consistent with ESC8 NTLM relay, from the CA's own IIS log."
+        file_name: hunt-adcs-web-enrollment-by-machine-account.kql
+        asset_path: hunting/hunt-adcs-web-enrollment-by-machine-account.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/"
+      - slug: hunt-ascii-smuggling-unicode-tag-block-email-subject
+        title: Hunt Ascii Smuggling Unicode Tag Block Email Subject
+        description: ASCII smuggling and invisible-character obfuscation in inbound email subjects, classified by Unicode code-point range instead of a character list, with hidden tag-block text decoded back to readable ASCII.
+        file_name: hunt-ascii-smuggling-unicode-tag-block-email-subject.kql
+        asset_path: hunting/hunt-ascii-smuggling-unicode-tag-block-email-subject.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-09-08-KQL-Detection-of-the-Week-The-Character-Is-Not-The-Payload/"
       - slug: hunt-azure-diagnostic-setting-deletions
         title: Hunt Azure Diagnostic Setting Deletions
         description: Deletions of Azure diagnostic settings — the moment an attacker turns off logging (T1562.008). Step 1 of a two-step sequence.
@@ -484,6 +568,13 @@ categories:
         asset_path: hunting/hunt-blockchain-rpc-c2-dead-drop.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-08-12-KQL-Detection-of-the-Week-Sins-of-the-Grandfather/"
+      - slug: hunt-bulk-account-creation-then-credential-issuance
+        title: Hunt Bulk Account Creation Then Credential Issuance
+        description: "LLM credential farming: bulk account creation from one source followed quickly by API key or credential issuance on the new accounts, covering both same-actor and handoff paths."
+        file_name: hunt-bulk-account-creation-then-credential-issuance.kql
+        asset_path: hunting/hunt-bulk-account-creation-then-credential-issuance.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-09-14-KQL-Detection-of-the-Week-The-Stage-Is-Not-The-Chain/"
       - slug: hunt-c2-beacon-by-connection-window-rhythm
         title: Hunt C2 Beacon By Connection Window Rhythm
         description: Low-and-slow C2 beacon hunt that counts distinct hourly time windows a process was connected in — not raw connection volume.
@@ -497,7 +588,14 @@ categories:
         file_name: hunt-cav3rn-endpoint-local-log-file-artifact.kql
         asset_path: hunting/hunt-cav3rn-endpoint-local-log-file-artifact.kql
         category_slug: hunting
-        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/"
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/"
+      - slug: hunt-cisco-ios-xe-webui-implant-sequence
+        title: Hunt Cisco Ios Xe Webui Implant Sequence
+        description: "Cisco IOS XE web UI implant stages from device syslog: privilege configuration, web UI login, and an unexpected file installed through the web UI."
+        file_name: hunt-cisco-ios-xe-webui-implant-sequence.kql
+        asset_path: hunting/hunt-cisco-ios-xe-webui-implant-sequence.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/"
       - slug: hunt-cloud-metadata-ssrf-normalized-forms
         title: Hunt Cloud Metadata Ssrf Normalized Forms
         description: Cloud instance-metadata SSRF across every string-form the attacker can write — dotted, dotless, octal, hex, IPv6, dashed hostnames, encoded slashes. Normalizes before matching.
@@ -512,6 +610,20 @@ categories:
         asset_path: hunting/hunt-cloud-storage-bucket-lookalike-references.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-06-29-KQL-Detection-of-the-Week_-A-Name-Is-a-Claim_-Not-a-Fact/"
+      - slug: hunt-compromised-python-package-and-pth-startup-hook
+        title: Hunt Compromised Python Package And Pth Startup Hook
+        description: Known-bad LiteLLM releases landing on disk, plus new .pth startup hooks that run at every interpreter start — detected from what was written, not from what was typed.
+        file_name: hunt-compromised-python-package-and-pth-startup-hook.kql
+        asset_path: hunting/hunt-compromised-python-package-and-pth-startup-hook.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
+      - slug: hunt-container-exec-shell-via-containerd-shim
+        title: Hunt Container Exec Shell Via Containerd Shim
+        description: "Interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival after the container's entrypoint, with repeating liveness probes excluded."
+        file_name: hunt-container-exec-shell-via-containerd-shim.kql
+        asset_path: hunting/hunt-container-exec-shell-via-containerd-shim.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
       - slug: hunt-credential-compromise-signin-audit-alert-three-table
         title: Hunt Credential Compromise Signin Audit Alert Three Table
         description: "Three-table credential-compromise chain: joins risky sign-ins, audit follow-up, and downstream SecurityAlert on the same user."
@@ -532,7 +644,7 @@ categories:
         file_name: hunt-dns-aaaa-record-covert-recovery-channel.kql
         asset_path: hunting/hunt-dns-aaaa-record-covert-recovery-channel.kql
         category_slug: hunting
-        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/"
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/"
       - slug: hunt-encoded-command-usage-across-fleet-time-baseline
         title: Hunt Encoded Command Usage Across Fleet Time Baseline
         description: Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.
@@ -540,6 +652,13 @@ categories:
         asset_path: hunting/hunt-encoded-command-usage-across-fleet-time-baseline.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-08-18-KQL-Detection-of-the-Week-The-Query-That-Wrote-Itself-Eight-Times/"
+      - slug: hunt-explorer-launched-download-cradle
+        title: Hunt Explorer Launched Download Cradle
+        description: "Fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with URL, encoded or IEX-style command lines."
+        file_name: hunt-explorer-launched-download-cradle.kql
+        asset_path: hunting/hunt-explorer-launched-download-cradle.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
       - slug: hunt-first-time-admin-operation-user-baseline
         title: Hunt First Time Admin Operation User Baseline
         description: "Baselines identities that have ever executed admin operations, then alerts when an account outside that set succeeds — 'the admin who has never administered.'"
@@ -547,6 +666,13 @@ categories:
         asset_path: hunting/hunt-first-time-admin-operation-user-baseline.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-08-18-KQL-Detection-of-the-Week-The-Query-That-Wrote-Itself-Eight-Times/"
+      - slug: hunt-image-load-signature-state-per-device
+        title: Hunt Image Load Signature State Per Device
+        description: "Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on each device's root store), separating unsigned from no-certificate-record."
+        file_name: hunt-image-load-signature-state-per-device.kql
+        asset_path: hunting/hunt-image-load-signature-state-per-device.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-02-KQL-Detection-of-the-Week-Your-Detection-Is-Looking-For-a-Process-That-Never-Existed/"
       - slug: hunt-inflated-file-payload-evading-size-based-av-scan
         title: Hunt Inflated File Payload Evading Size Based Av Scan
         description: "File downloads anomalously large for their kind — Vidar's null-byte padding trick to slip past AV scanners that skip files above a size ceiling."
@@ -554,6 +680,27 @@ categories:
         asset_path: hunting/hunt-inflated-file-payload-evading-size-based-av-scan.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-07-13-KQL-Detection-of-the-Week_-Nice-Costume_-Wrong-Address/"
+      - slug: hunt-inno-setup-engine-launched-from-temp
+        title: Hunt Inno Setup Engine Launched From Temp
+        description: "The Inno Setup engine identified precisely (.tmp image in an is-*.tmp folder with /SL5=), with the original installer's path recovered for pivoting."
+        file_name: hunt-inno-setup-engine-launched-from-temp.kql
+        asset_path: hunting/hunt-inno-setup-engine-launched-from-temp.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/"
+      - slug: hunt-linux-executed-then-unlinked-binary-by-location
+        title: Hunt Linux Executed Then Unlinked Binary By Location
+        description: Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.
+        file_name: hunt-linux-executed-then-unlinked-binary-by-location.kql
+        asset_path: hunting/hunt-linux-executed-then-unlinked-binary-by-location.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-10-06-KQL-Detection-of-the-Week-The-Activity-Log-Is-Not-The-Activity/"
+      - slug: hunt-linux-file-written-then-passed-to-shell
+        title: Hunt Linux File Written Then Passed To Shell
+        description: A file written to disk and handed to a shell by path within a minute — the dropper step identified by how the file was used, not by a .sh extension.
+        file_name: hunt-linux-file-written-then-passed-to-shell.kql
+        asset_path: hunting/hunt-linux-file-written-then-passed-to-shell.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-10-06-KQL-Detection-of-the-Week-The-Activity-Log-Is-Not-The-Activity/"
       - slug: hunt-linux-process-argv0-vs-executable-mismatch
         title: Hunt Linux Process Argv0 Vs Executable Mismatch
         description: "Linux processes where argv[0] doesn't match the actual binary that was executed — a process wearing another process's name tag."
@@ -568,13 +715,34 @@ categories:
         asset_path: hunting/hunt-metadata-ip-any-encoded-form-inspecting-dns-answer.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-09-01-KQL-Detection-of-the-Week-The-String-Is-Not-The-Thing/"
+      - slug: hunt-mqtt-c2-reconnection-cadence
+        title: Hunt Mqtt C2 Reconnection Cadence
+        description: Periodic reconnection to external brokers (the MQTT C2 shape) measured by the regularity of the reconnect interval, not by port 1883/8883 alone — the port is not the protocol.
+        file_name: hunt-mqtt-c2-reconnection-cadence.kql
+        asset_path: hunting/hunt-mqtt-c2-reconnection-cadence.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-09-08-KQL-Detection-of-the-Week-The-Character-Is-Not-The-Payload/"
+      - slug: hunt-nginx-worker-connections-warning-with-worker-exits
+        title: Hunt Nginx Worker Connections Warning With Worker Exits
+        description: NGINX worker_connections exhaustion warnings as the lead, with worker exits in the same window as context — not crash signatures alone.
+        file_name: hunt-nginx-worker-connections-warning-with-worker-exits.kql
+        asset_path: hunting/hunt-nginx-worker-connections-warning-with-worker-exits.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/"
+      - slug: hunt-nodejs-spawned-by-remote-access-tool
+        title: Hunt Nodejs Spawned By Remote Access Tool
+        description: Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.
+        file_name: hunt-nodejs-spawned-by-remote-access-tool.kql
+        asset_path: hunting/hunt-nodejs-spawned-by-remote-access-tool.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-09-08-KQL-Detection-of-the-Week-The-Character-Is-Not-The-Payload/"
       - slug: hunt-npm-postinstall-config-modification-no-user-context
         title: Hunt Npm Postinstall Config Modification No User Context
         description: npm postinstall/lifecycle scripts that modified config without a corresponding interactive user command — AsyncAPI-shaped supply-chain compromise.
         file_name: hunt-npm-postinstall-config-modification-no-user-context.kql
         asset_path: hunting/hunt-npm-postinstall-config-modification-no-user-context.kql
         category_slug: hunting
-        deep_dive_url: "https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn_t-Bark/"
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-20-KQL-Detection-of-the-Week_-The-Dog-That-Didn%27t-Bark/"
       - slug: hunt-npm-postinstall-grandchild-network-payload
         title: Hunt Npm Postinstall Grandchild Network Payload
         description: "npm supply-chain worms where the payload runs two process generations down — 'sins of the grandfather' shape. Traces npm → sh -c → curl."
@@ -588,7 +756,35 @@ categories:
         file_name: hunt-outlook-calendar-c2-far-future-standing-meeting.kql
         asset_path: hunting/hunt-outlook-calendar-c2-far-future-standing-meeting.kql
         category_slug: hunting
-        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-_Detecting-Project-CAV3RN_s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel_/"
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/"
+      - slug: hunt-screenconnect-client-to-unsanctioned-relay
+        title: Hunt Screenconnect Client To Unsanctioned Relay
+        description: "ScreenConnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name."
+        file_name: hunt-screenconnect-client-to-unsanctioned-relay.kql
+        asset_path: hunting/hunt-screenconnect-client-to-unsanctioned-relay.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-10-06-KQL-Detection-of-the-Week-The-Activity-Log-Is-Not-The-Activity/"
+      - slug: hunt-service-principal-arm-token-from-new-ip
+        title: Hunt Service Principal Arm Token From New IP
+        description: Service principals obtaining Azure Resource Manager tokens from an IP not seen for that app in the prior 30 days — the closest defender-side view of ARM reads that AzureActivity never records.
+        file_name: hunt-service-principal-arm-token-from-new-ip.kql
+        asset_path: hunting/hunt-service-principal-arm-token-from-new-ip.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-10-06-KQL-Detection-of-the-Week-The-Activity-Log-Is-Not-The-Activity/"
+      - slug: hunt-service-principal-new-to-microsoft-graph
+        title: Hunt Service Principal New To Microsoft Graph
+        description: "Service principals calling Microsoft Graph for the first time, baselined against the same resource so long-lived apps that just started using Graph aren't dropped."
+        file_name: hunt-service-principal-new-to-microsoft-graph.kql
+        asset_path: hunting/hunt-service-principal-new-to-microsoft-graph.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-07-27-KQL-Detection-of-the-Week_-A-Meeting-in-2050-%28Detecting-Project-CAV3RN%27s-Outlook-Calendar-C2-and-DNS-AAAA-Recovery-Channel%29/"
+      - slug: hunt-softether-vpn-bridge-registry-artifacts
+        title: Hunt Softether Vpn Bridge Registry Artifacts
+        description: "SoftEther VPN bridge artifacts that survive a rebrand: the SEVPNBRIDGE service and SoftEther registry paths, with the service binary read from ImagePath."
+        file_name: hunt-softether-vpn-bridge-registry-artifacts.kql
+        asset_path: hunting/hunt-softether-vpn-bridge-registry-artifacts.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/"
       - slug: hunt-suspicious-user-consented-oauth-app-grants
         title: Hunt Suspicious User Consented Oauth App Grants
         description: "'The backdoor you approved yourself' — OAuth application consents granting broad Graph permissions to unfamiliar apps. Focuses on CONSENT events, not the logins that follow."
@@ -603,6 +799,20 @@ categories:
         asset_path: hunting/hunt-teams-phishing-then-suspicious-login-correlation.kql
         category_slug: hunting
         deep_dive_url: "https://devsecopsdadattack.com/2026-08-26-KQL-Detection-of-the-Week-The-Field-That-Wasnt-There/"
+      - slug: hunt-vcenter-directory-service-traffic-from-unexpected-networks
+        title: Hunt Vcenter Directory Service Traffic From Unexpected Networks
+        description: "Traffic to vCenter's directory service (vmdir) ports from networks that aren't supposed to reach it, using the appliance documentation's ports."
+        file_name: hunt-vcenter-directory-service-traffic-from-unexpected-networks.kql
+        asset_path: hunting/hunt-vcenter-directory-service-traffic-from-unexpected-networks.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/"
+      - slug: hunt-zimbra-cross-mailbox-impersonation
+        title: Hunt Zimbra Cross Mailbox Impersonation
+        description: Zimbra cross-mailbox activity where the authenticated account (aname=) differs from the mailbox acted on (name=). Relies on aname= being logged; confirm in a lab first.
+        file_name: hunt-zimbra-cross-mailbox-impersonation.kql
+        asset_path: hunting/hunt-zimbra-cross-mailbox-impersonation.kql
+        category_slug: hunting
+        deep_dive_url: "https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/"
     subcategories:
       - slug: eventid-forensics
         title: Eventid Forensics
@@ -733,7 +943,7 @@ categories:
             subcategory_slug: web-tier
             subcategory_title: Web Tier
             deep_dive_url: "https://devsecopsdadattack.com/2026-08-03-KQL-Detection-of-the-Week_-A-Heap-of-Trouble-Detecting-Spring-Boot-Heapdump-Theft-When-the-Exfiltration-Is-a-GET-Request_/"
-    query_count: 32
+    query_count: 53
   - slug: identity
     title: Identity
     icon: fa-user-shield

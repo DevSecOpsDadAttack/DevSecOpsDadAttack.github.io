@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Discovery"
-subtitle: "MITRE ATT&amp;CK Tactic — 11 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 12 queries"
 permalink: /kql-library/tag/discovery/
 ---
 
@@ -10,12 +10,19 @@ permalink: /kql-library/tag/discovery/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Discovery</h2>
-  <p>11 queries tagged with this tactic.
+  <p>12 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0007/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-identity-attack-chain-risky-signin-to-persistence/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Identity Attack Chain Risky Signin To Persistence</span>
+    </a>
+    <p class="kql-lib-query-desc">Identity attack chain scored as one row per user: a risky sign-in, then MFA/passkey registration, app consent and SharePoint access that follow it. Severity from how many branches the user reached, not three separate alerts.</p>
+  </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-cloud-metadata-ssrf-normalized-forms/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>

@@ -97,10 +97,10 @@ DeviceProcessEvents
 // decoration -- without it every @scope/pkg reports as "@scope".
 | extend PkgFromParent = extract(@"node_modules/((?:@[^/\s]+/)?[^/\s]+)/", 1, ParentCmd)
 | extend PkgFromSelf   = extract(@"node_modules/((?:@[^/\s]+/)?[^/\s]+)/", 1, CmdLower)
-// NOT coalesce(). extract() returns an EMPTY STRING on no match, not null, and coalesce()
-// takes the first NON-NULL value -- so a miss on the first argument would win over a hit
-// on the second. Same shape as last week's zero-versus-null byte counter, different
-// function, and it was in my first draft here too.
+// extract() returns an EMPTY STRING on no match, not null. coalesce() would actually
+// handle that: for strings it returns the first non-null, non-empty value. The original
+// comment here said otherwise; corrected in "Lost in Paraphrase" (2026-12-01). The iff()
+// below is equivalent and just states the empty-string intent explicitly.
 | extend PkgName = iff(isempty(PkgFromParent), PkgFromSelf, PkgFromParent)
 // Entity = the DEVICE. A build host is the unit of compromise here: the token lives on
 // it, the worm republishes from it, and the package that started it is an attribute.

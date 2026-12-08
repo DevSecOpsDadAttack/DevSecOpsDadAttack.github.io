@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "T1574.002"
-subtitle: "MITRE ATT&amp;CK Technique — 2 queries"
+subtitle: "MITRE ATT&amp;CK Technique — 3 queries"
 permalink: /kql-library/tag/t1574-002/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/t1574-002/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Technique</p>
   <h2>T1574.002</h2>
-  <p>2 queries tagged with this technique.
+  <p>3 queries tagged with this technique.
   <br><a href="https://attack.mitre.org/techniques/T1574/002/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -29,5 +29,12 @@ permalink: /kql-library/tag/t1574-002/
       <span class="kql-lib-query-title">Detect Unsigned Dll Load Verified Signing State</span>
     </a>
     <p class="kql-lib-query-desc">Unsigned DLL loads, using IsSigned/SigningStatus rather than treating an empty SHA256 as unsigned (the field is documented as usually-populated, not always).</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-image-load-signature-state-per-device/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Image Load Signature State Per Device</span>
+    </a>
+    <p class="kql-lib-query-desc">Signing state for loaded images resolved per device from DeviceFileCertificateInfo (trust depends on each device's root store), separating unsigned from no-certificate-record.</p>
   </li>
 </ul>

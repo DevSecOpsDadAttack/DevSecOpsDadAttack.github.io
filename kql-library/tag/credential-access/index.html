@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Credential Access"
-subtitle: "MITRE ATT&amp;CK Tactic — 15 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 18 queries"
 permalink: /kql-library/tag/credential-access/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/credential-access/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Credential Access</h2>
-  <p>15 queries tagged with this tactic.
+  <p>18 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0006/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -22,6 +22,13 @@ permalink: /kql-library/tag/credential-access/
       <span class="kql-lib-query-title">Detect Oauth Token Used From Novel Country</span>
     </a>
     <p class="kql-lib-query-desc">OAuth token used from a country the user has never signed in from — ToddyCat/Umbrij downstream shape where the token itself is the payload.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-password-spray-then-primary-auth-success/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Password Spray Then Primary Auth Success</span>
+    </a>
+    <p class="kql-lib-query-desc">Password spray against Entra ID followed by sign-ins that got past primary authentication, bucketed by what the result codes actually mean and joined on the account rather than the rotating IP.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-successful-login-following-distributed-ssh-brute-force/' | relative_url }}">
@@ -57,6 +64,20 @@ permalink: /kql-library/tag/credential-access/
       <span class="kql-lib-query-title">Detect Wide Low Volume Password Sprays</span>
     </a>
     <p class="kql-lib-query-desc">Wide, low-volume spray: from a single IP, exactly one failed attempt per user in a day, but against many different users.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-certificate-requests-from-event-xml/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Adcs Certificate Requests From Event Xml</span>
+    </a>
+    <p class="kql-lib-query-desc">AD CS certificate requests (4886/4887) with Requester, Subject and template read from the event XML, not from the rendered message text.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-adcs-web-enrollment-by-machine-account/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Adcs Web Enrollment By Machine Account</span>
+    </a>
+    <p class="kql-lib-query-desc">Machine accounts posting to AD CS web enrollment (/certsrv/) — consistent with ESC8 NTLM relay, from the CA's own IIS log.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-cloud-metadata-ssrf-normalized-forms/' | relative_url }}">

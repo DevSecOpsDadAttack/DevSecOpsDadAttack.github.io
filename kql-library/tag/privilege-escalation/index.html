@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Privilege Escalation"
-subtitle: "MITRE ATT&amp;CK Tactic — 4 queries"
+subtitle: "MITRE ATT&amp;CK Tactic — 5 queries"
 permalink: /kql-library/tag/privilege-escalation/
 ---
 
@@ -10,7 +10,7 @@ permalink: /kql-library/tag/privilege-escalation/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">MITRE ATT&amp;CK Tactic</p>
   <h2>Privilege Escalation</h2>
-  <p>4 queries tagged with this tactic.
+  <p>5 queries tagged with this tactic.
   <br><a href="https://attack.mitre.org/tactics/TA0004/" target="_blank" rel="noopener">View on MITRE ATT&amp;CK &rarr;</a>
   </p>
 </section>
@@ -22,6 +22,13 @@ permalink: /kql-library/tag/privilege-escalation/
       <span class="kql-lib-query-title">Detect Autogen Studio Agent Tool Execution Anomaly</span>
     </a>
     <p class="kql-lib-query-desc">AutoGen Studio-hosted AI agent taking code-execution or sensitive-tool actions outside its baseline set — the 'AutoJack' agent-abuse shape.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-vcenter-auth-bypass-appliance-log-chain/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Vcenter Auth Bypass Appliance Log Chain</span>
+    </a>
+    <p class="kql-lib-query-desc">vCenter CVE-2026-123890 from the appliance's own logs in Syslog: the grant, what followed it, and the chain even when its first link is missing.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-first-time-admin-operation-user-baseline/' | relative_url }}">

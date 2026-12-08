@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "DeviceProcessEvents"
-subtitle: "Data Source — 9 queries"
+subtitle: "Data Source — 18 queries"
 permalink: /kql-library/tag/deviceprocessevents/
 ---
 
@@ -10,11 +10,18 @@ permalink: /kql-library/tag/deviceprocessevents/
 <section class="attack-home-intro attack-home-intro-lib">
   <p class="attack-eyebrow">Data Source</p>
   <h2>DeviceProcessEvents</h2>
-  <p>9 queries tagged with this data source.
+  <p>18 queries tagged with this data source.
   </p>
 </section>
 
 <ul class="kql-lib-query-list list-unstyled" role="list">
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-clickfix-runmru-paste-then-explorer-launch/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Clickfix Runmru Paste Then Explorer Launch</span>
+    </a>
+    <p class="kql-lib-query-desc">ClickFix: a command written to the Run dialog's RunMRU key, then launched by explorer.exe within seconds — the parent the technique actually produces, not a browser.</p>
+  </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-excel-xll-addin-spawning-shell-or-network/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
@@ -37,11 +44,25 @@ permalink: /kql-library/tag/deviceprocessevents/
     <p class="kql-lib-query-desc">Shell command that arrived over the network — outbound-then-inbound-executed script pattern uncommon in legitimate remote code execution.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-server-exploit-request-then-host-activity/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Analytics Rules</span>
+      <span class="kql-lib-query-title">Detect Sharepoint Server Exploit Request Then Host Activity</span>
+    </a>
+    <p class="kql-lib-query-desc">On-premises SharePoint Server exploitation (ToolShell) seen where it lands: the request in the farm's IIS log, then process and file activity on that host afterward.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/analytics-rules/detect-sharepoint-toolshell-rce-encoded-command/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Analytics Rules</span>
       <span class="kql-lib-query-title">Detect Sharepoint Toolshell Rce Encoded Command</span>
     </a>
     <p class="kql-lib-query-desc">SharePoint ToolShell RCE: encoded PowerShell arriving via SharePoint worker processes. Multi-token needles (`certutil -decode`) need `contains`, not `has_any`.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-container-exec-shell-via-containerd-shim/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Container Exec Shell Via Containerd Shim</span>
+    </a>
+    <p class="kql-lib-query-desc">Interactive shells exec'd into a running container, keyed on containerd-shim parentage and arrival after the container's entrypoint, with repeating liveness probes excluded.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-encoded-command-usage-across-fleet-time-baseline/' | relative_url }}">
@@ -51,11 +72,46 @@ permalink: /kql-library/tag/deviceprocessevents/
     <p class="kql-lib-query-desc">Encoded-command executions correlated across the fleet against a rolling per-host time baseline. TimeBucket alone as the join key — deliberately no DeviceId.</p>
   </li>
   <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-explorer-launched-download-cradle/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Explorer Launched Download Cradle</span>
+    </a>
+    <p class="kql-lib-query-desc">Fallback for tenants without registry telemetry: download-cradle interpreters launched by explorer.exe with URL, encoded or IEX-style command lines.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-inno-setup-engine-launched-from-temp/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Inno Setup Engine Launched From Temp</span>
+    </a>
+    <p class="kql-lib-query-desc">The Inno Setup engine identified precisely (.tmp image in an is-*.tmp folder with /SL5=), with the original installer's path recovered for pivoting.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-executed-then-unlinked-binary-by-location/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Linux Executed Then Unlinked Binary By Location</span>
+    </a>
+    <p class="kql-lib-query-desc">Linux binaries executed and then unlinked within a short window, tiered by where they ran from rather than what they were named, enriched with who wrote them and whether the process outlived its own deletion.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-linux-file-written-then-passed-to-shell/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Linux File Written Then Passed To Shell</span>
+    </a>
+    <p class="kql-lib-query-desc">A file written to disk and handed to a shell by path within a minute — the dropper step identified by how the file was used, not by a .sh extension.</p>
+  </li>
+  <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-linux-process-argv0-vs-executable-mismatch/' | relative_url }}">
       <span class="attack-badge attack-badge-lib">Hunting</span>
       <span class="kql-lib-query-title">Hunt Linux Process Argv0 Vs Executable Mismatch</span>
     </a>
     <p class="kql-lib-query-desc">Linux processes where argv[0] doesn't match the actual binary that was executed — a process wearing another process's name tag.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-nodejs-spawned-by-remote-access-tool/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Nodejs Spawned By Remote Access Tool</span>
+    </a>
+    <p class="kql-lib-query-desc">Node.js started under a remote-access tool parent, followed to its outbound connections by process instance (DeviceId + ProcessUniqueId), not by DeviceName alone.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/hunting/hunt-npm-postinstall-config-modification-no-user-context/' | relative_url }}">
@@ -70,6 +126,13 @@ permalink: /kql-library/tag/deviceprocessevents/
       <span class="kql-lib-query-title">Hunt Npm Postinstall Grandchild Network Payload</span>
     </a>
     <p class="kql-lib-query-desc">npm supply-chain worms where the payload runs two process generations down — 'sins of the grandfather' shape. Traces npm → sh -c → curl.</p>
+  </li>
+  <li class="kql-lib-query-item">
+    <a href="{{ '/kql-library/hunting/hunt-screenconnect-client-to-unsanctioned-relay/' | relative_url }}">
+      <span class="attack-badge attack-badge-lib">Hunting</span>
+      <span class="kql-lib-query-title">Hunt Screenconnect Client To Unsanctioned Relay</span>
+    </a>
+    <p class="kql-lib-query-desc">ScreenConnect guest clients connecting to a relay host that isn't your sanctioned instance, read from the client's own invocation parameters instead of an installer or folder name.</p>
   </li>
   <li class="kql-lib-query-item">
     <a href="{{ '/kql-library/posture/inventory-installed-npm-packages-with-lifecycle-scripts/' | relative_url }}">

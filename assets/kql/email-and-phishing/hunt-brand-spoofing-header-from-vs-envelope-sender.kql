@@ -1,0 +1,31 @@
+// Author: Ian D. Hanley (DevSecOpsDad) | linkedin.com/in/ianhanley | devsecopsdad.com | devsecopsdadattack.com
+// Brand spoofing where the sender the user sees (header From, P2) names a protected brand but the
+// authenticated envelope sender (P1) doesn't.
+// Source: KQL Detection of the Week: Two Things Called SharePoint (2026-11-12) — https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/
+// Tactics: Defense Evasion
+// Techniques: T1656
+// Platforms: Office 365
+// Data: EmailEvents
+
+// The brands the brief is about. Filter on what the user SEES (P2).
+let ProtectedDomains = dynamic(["docusign.net", "docusign.com", "adobe.com",
+                                "dropbox.com", "paypal.com", "zoom.us"]);
+EmailEvents
+| where Timestamp >= ago(1d)
+| where DeliveryAction == "Delivered"
+| extend Auth = parse_json(AuthenticationDetails)
+| where tostring(Auth.DMARC) =~ "fail"
+// What the user sees (P2) vs. what the server authenticated (P1).
+| extend FromDomain = tolower(SenderFromDomain)
+| where FromDomain != tolower(SenderMailFromDomain)
+// A domain matches a protected entry if it IS that domain, or ends
+// with "." + that domain (a true subdomain). Rows that match no
+// entry are dropped by mv-apply.
+| extend Protected = ProtectedDomains
+| mv-apply ProtectedDomain = Protected to typeof(string) on (
+    where FromDomain == ProtectedDomain
+       or FromDomain endswith strcat(".", ProtectedDomain)
+    | take 1
+  )
+| project Timestamp, ProtectedDomain, SenderFromDomain, SenderMailFromDomain,
+          SenderFromAddress, RecipientEmailAddress, Subject, Auth, NetworkMessageId
