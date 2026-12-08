@@ -29,6 +29,8 @@ Then came the part that turned into this series. Every Sunday I read the past we
 
 That framing lasted about two months.
 
+![A Pipeline Built From Spare Parts](/assets/img/LastLedger/HumbleBeginnings.png)
+
 <br/>
 
 ## 🥈 Act II: The Ladder
@@ -57,9 +59,13 @@ Read the archive in order and you can watch the series descend. Each edition fou
 | 18 | [Two Things Called SharePoint](https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/) | One word in the report, two things in the telemetry |
 | 19 | [Lost in Paraphrase](https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/) | The source said one thing; the brief retold it as another |
 
+![The Ladder - Attack, Query, Pipeline](/assets/img/LastLedger/TheLadder.png)
+
 The first stretch, June through mid-August, is about **the attack**. The queries were often fine, and the interesting part was what the attacker borrowed: your calendar, your permissions, your dependency tree. The fixes were better detection *ideas*.
 
 The middle stretch, late August through September, is about **the query**. The ideas were right, but the KQL asked the wrong question. It filtered on a field that might not exist, compared strings where it should have compared addresses, enumerated characters where it should have checked a range, or detected one stage of a chain. The fixes were better *operators*.
+
+![From Initial Detection to Hardened Query](/assets/img/LastLedger/QueryHardening.png)
 
 The last stretch, October through December, is about **the pipeline**. By then the KQL was rarely the real problem. The table couldn't record the event. The parent process came from the narrative, not the kernel. The word "SharePoint" got resolved to the wrong product. And in the most recent edition, the summary of the source didn't match the source: fourteen of seventeen intelligence contexts said something their source never said.
 
@@ -74,6 +80,8 @@ That's the ladder. Each rung down got closer to the source of the errors. The pr
 Last edition ended with four rules: every claim in an intelligence context cites the source passage it came from, verdicts never appear under a source's name, caveats get generated from the final KQL, and "this table can't record that event" means rejected. They're mechanical enough to automate. (One correction to how I sold them, though: see the ledger at the end.)
 
 That was the obvious next upgrade, and I'm not going to build it here.
+
+![The Unfinished Upgrade](/assets/img/LastLedger/UnfinishedUpgrade.png)
 
 Since March, building and improving this kind of pipeline has been my day job. The problems the last few editions kept landing on (contracts, lineage, disambiguation, grounding) are the problems I now work on professionally, and I want to keep a clean line between that work and what I publish here. The next chapter of this engineering problem belongs to my day job, not a side project running on spare hardware. And the experiment has already taught me what I set out to learn.
 
@@ -117,6 +125,8 @@ The pipeline was fast. It turned a morning's reading into a dozen detections bef
 
 That's what the Sunday review was. Every edition was a human reading the machine's work against the evidence, and the drafting ledgers were that review done in public, including when the mistake was mine. Watching that review push further upstream every month is the most useful thing this experiment produced. You start by fixing the output, then you fix the check on the output, and eventually you realize the check belongs inside the generator. At that point it's an engineering problem, not a weekly column.
 
+![Moving Judgment Upstream](/assets/img/LastLedger/Upstream.png)
+
 **Supervise the output until you understand the failures well enough to move the supervision upstream.** That's the lesson I'd take from nineteen editions of this, and it's why I'm stopping here.
 
 <br/>
@@ -139,6 +149,8 @@ Every edition published the changes made while drafting it, so the last edition 
 - **The titles fell into a rut.** Four editions in a row were titled "The X Is Not the Y." Each title fit its edition, but four in a row is a formula. This one deliberately breaks it.
 - **The last edition oversold its own fix.** Lost in Paraphrase said the quote check's first rule would have caught all fourteen misquotes. That's only true if something checks that the cited passage actually supports the claim. A real quote attached to an unsupported conclusion is just a better-dressed misquote. A citation field isn't a verifier. It took writing the finale to notice the finale's predecessor made the very mistake it was about.
 - **The pipeline wasn't the only thing that improved.** I wrote better KQL in December than in June, and a lot of that came from arguing with the briefs every week. The pipeline was the subject of the series, and it was also a very patient sparring partner.
+
+![The Library Stays Open](/assets/img/LastLedger/TheLibrary.png)
 
 <br/>
 
