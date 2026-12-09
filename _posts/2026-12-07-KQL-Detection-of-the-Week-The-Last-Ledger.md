@@ -23,15 +23,15 @@ The short version: the Daily Detection Engineering Brief pipeline is shutting do
 
 DevSecOpsDadAttack started as a fun experiment in typical DevSecOpsDad fashion: old hardware I had lying around, an n8n instance, and a question. *[How much of a threat intel analyst's morning could a pipeline do on its own?](https://www.hanley.cloud/2026-04-28-From-RSS-Noise-to-CISO-Signal-Automating-Cyber-Threat-Intelligence-That-Actually-Matters/)* 
 
-The first version just read the news. It pulled threat reports, summarized them, and published a daily Threat Intelligence Brief. Then it took the obvious next step: if it can summarize an attack, it can propose a detection for it. By the time DevSecOpsDadAttack.com went live on May 26, 2026, it published both briefs every day. The Detection Engineering Brief turned fresh threat intel into detection candidates: KQL for Sentinel and Defender XDR, ATT&CK mappings, telemetry requirements, triage notes, and a readiness call.
+The [first version just read the news. It pulled threat reports, summarized them, and published a daily Threat Intelligence Brief.](https://www.hanley.cloud/2026-04-28-From-RSS-Noise-to-CISO-Signal-Automating-Cyber-Threat-Intelligence-That-Actually-Matters/) Then it took the obvious next step: if it can summarize an attack, it can propose a detection for it, so I built the daily [Detection Engineering Brief](https://devsecopsdadattack.com/detectionengineering/) alongside the daily [Threat Intelligence Brief]https://devsecopsdadattack.com/threatintel/. By the time [DevSecOpsDadAttack.com](https://devsecopsdadattack.com/) went live on May 26, 2026, it published both briefs every day. The [Detection Engineering Brief](https://devsecopsdadattack.com/detectionengineering/) turned fresh threat intel into detection candidates: KQL for Sentinel and Defender XDR, ATT&CK mappings, telemetry requirements, triage notes, and a readiness call.
 
-That opening question had a trap in it, and it took me a while to see it. An analyst's morning has two parts. One is the reading: pulling the reports, extracting the technique, mapping it to ATT&CK, sketching the query. The other is the judgment: deciding whether that query belongs anywhere near production, whether the table it reads actually records the event, whether the report said what the summary says it said. The first part automates beautifully. The second part is what makes the first part worth anything. The pipeline was built to answer the question about the reading. The series ended up being about the judgment.
+That opening question had a trick to it, and it took me a while to see it. An analyst's morning has two parts. One is the reading: pulling the reports, extracting the technique, mapping it to ATT&CK, sketching the query. The other is the judgment: deciding whether that query belongs anywhere near production, whether the table it reads actually records the event, whether the report said what the summary says it said. The first part automates beautifully. The second part is what makes the first part worth anything. The pipeline was built to answer the question about the reading. The series ended up being about the judgment.
 
-Then came the part that turned into this series. Every Sunday I read the past week's briefs, picked the queries worth arguing with, and wrote down what I'd change and why. The first edition, [Argamal Beaconing](https://devsecopsdadattack.com/2026-06-05-Kql-of-the-Week_-Argamal-Beaconing/), went up on June 5. It was mostly a celebration: out of 23 candidates, two queries were built on primitives worth stealing. One counted *rhythm* instead of volume, and the other detected *absence*. The pipeline was the source material, and the KQL was the subject.
+Then came the part that turned into this series. Every Sunday I read the past week's briefs, picked the queries worth arguing with, and wrote down what I'd change and why. The first edition, [Argamal Beaconing](https://devsecopsdadattack.com/2026-06-05-Kql-of-the-Week_-Argamal-Beaconing/), went up on June 5. It was awesome and the pipeline looked to be working: out of 23 candidates, two queries were even built on primitives *worth stealing!* One counted **rhythm** instead of volume, and the other detected **absence**. The pipeline was the source material, and the KQL was the subject.
 
-Looking back, those early editions graded the pipeline on a curve. The question each Sunday was "is there a good idea in here?" With twenty to thirty candidates a week, the answer was almost always yes. That's a fair test for a proof of concept, and the pipeline passed it. It's the wrong test for something you'd let near a production SIEM. There, the question isn't whether a good detection exists somewhere in the pile. It's whether each one that ships deserves to. A proof of concept has to work some of the time. A production system has to be trustworthy every time it claims to be, and that's a different property, not just more of the same one.
+The question each Sunday never changed: what's a unique or interesting trend in the past week's worth of detection candidates? What changed was the answer. In the early editions, the interesting trends were about attacks: a technique worth studying, a primitive worth stealing. With twenty to thirty candidates a week, there was always something. That's a fair bar for a proof of concept. It isn't the bar for a production SIEM, where the question isn't whether a good detection exists somewhere in the pile, but whether each one that ships deserves to.
 
-That framing lasted about two months. The weekly question slowly changed from "what's the best query this week?" to "which of these should exist at all?" Then it changed again, to "why does the pipeline keep producing the ones that shouldn't?" The rest of the archive is that third question, worked out one week at a time.
+That held for about two months 😅. Then the most interesting trend in a given week stopped being something the attacker did and became something the queries did: the same mistake showing up across different attacks, different days, and different tables. A few months after that, the trend was no longer in the queries at all, but in why the pipeline kept producing them. Same question every Sunday. The answers just kept getting further from the attack and closer to the generator, and the rest of the archive is that drift, one week at a time.
 
 ![A Pipeline Built From Spare Parts](/assets/img/LastLedger/HumbleBeginnings.png)
 
@@ -95,7 +95,7 @@ That's the ladder. Each rung down got closer to the source of the errors. The pr
 
 ## 🎖 Honorable Mention: The Quote Check That Won't Ship Here
 
-Last edition ended with four rules: every claim in an intelligence context cites the source passage it came from, verdicts never appear under a source's name, caveats get generated from the final KQL, and "this table can't record that event" means rejected. They're mechanical enough to automate. One correction to how I sold them, though: a citation isn't a verification. Attaching a genuine quote to a claim doesn't establish that the quote supports the claim. More on that in the ledger at the end.
+Last edition ended with four rules: every claim in an intelligence context cites the source passage it came from, verdicts never appear under a source's name, caveats get generated from the final KQL, and "this table can't record that event" means rejected. They're mechanical enough to automate. One correction to how I sold them, though: a citation isn't a verification. Attaching a genuine quote to a claim doesn't establish that the quote supports the claim. More on that later.
 
 That was the obvious next upgrade, and I'm not going to build it here.
 
@@ -105,13 +105,11 @@ Since March, building and improving this kind of pipeline has been my day job. T
 
 There's also a real difference between identifying the fix and building it. This series could name the architecture: a telemetry contract, a lineage contract, a disambiguation step, and a quote check with an actual verifier behind it. Naming it was the research. Building it properly is a different job: test cases drawn from past failures, regression checks so the next change doesn't reintroduce an old one, a way to tell when the verifier itself is wrong, and someone responsible when it breaks. Half of that, done on weekends on spare hardware, would produce exactly what this series spent months arguing against: a pipeline that looks verified without being verified.
 
-The series has also done what it set out to do. It started by asking how good a pipeline's detections could be. Nineteen editions later, the answer is that the detections are only as good as the generator, the generator is only as good as the review sitting on top of it, and that review is the part that doesn't scale for free. Once the findings stopped being about KQL and started being about pipeline architecture, the weekly KQL article had reached its end.
-
 <br/>
 
 ## 🥊 Bonus Round: One Query to Keep
 
-If this series leaves you with one query, I'd want it to be this one. Not a detection, but the check that runs *before* a detection. It comes out of [The Field That Wasn't There](https://devsecopsdadattack.com/2026-08-26-KQL-Detection-of-the-Week-The-Field-That-Wasnt-There/) and generalizes it: instead of checking the one field you're worried about, it reports how well-populated every column in a table actually is in *your* workspace.
+If this series leaves you with one query, I'd want it to be this one: [Column Population Check](https://devsecopsdadattack.com/kql-library/health-checks/column-population-check/). Not a detection, but the check that runs *before* a detection. It comes out of [The Field That Wasn't There](https://devsecopsdadattack.com/2026-08-26-KQL-Detection-of-the-Week-The-Field-That-Wasnt-There/) and generalizes it: instead of checking the one field you're worried about, it reports how well-populated every column in a table actually is in *your* workspace.
 
 ```kql
 // How populated is every column in this table, in this workspace?
@@ -153,7 +151,7 @@ Back in August, [The Query That Wrote Itself Eight Times](https://devsecopsdadat
 
 The pipeline was fast. It turned a morning's reading into a handful of fully formatted detections before I'd finished my coffee, every single day, and on a good day most of them were reasonable. But AI gives you throughput, and throughput works in both directions. A pipeline that writes thirty detections a week also writes thirty detections' worth of assumptions a week: missing fields, borrowed verdicts, the wrong SharePoint. Without someone reading the output, it doesn't make fewer mistakes. It makes them faster, with confident formatting.
 
-That's what the Sunday review was. Every edition was a human reading the machine's work against the evidence, and the drafting ledgers were that review done in public, including when the mistake was mine. Watching that review push further upstream every month is the most useful thing this experiment produced. Four observations came out of it, and they're the real findings of this series.
+That's what the Detection of the Week review was for. Every edition was a human reading the machine's work against the evidence, and the drafting ledgers were that review done in public, including when the mistake was mine. Watching that review push further upstream every month is the most useful thing this experiment produced. Four observations came out of it, and they're the real findings of this series.
 
 ### Verification debt
 
@@ -161,17 +159,9 @@ This first one is a framing, not a measurement. I never timed the reviews, so I 
 
 Automation pushed the cost of producing a detection candidate close to zero. It didn't change the cost of establishing whether that candidate is valid at all. Checking one detection properly means reading the source, confirming the table records the event, confirming the fields are populated, confirming the operators mean what the author assumed, and confirming the caveats describe the query that actually shipped. That takes as long as it ever did. Sometimes it takes longer, because you're reconstructing someone else's reasoning instead of following your own.
 
-So every unsupported assumption that survives generation turns into a small debt, payable by whoever touches the detection next: the reviewer, the analyst triaging its alerts, or the responder who finds out after an incident that it never fired. I've come to call that **verification debt**. A pipeline producing twenty to thirty-odd candidates a week accrues it faster than one person working Sundays can pay it down. Most editions took apart a handful of candidates in depth, and the rest went out carrying whatever the brief said about them. [Lost in Paraphrase](https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/) was the one week I tried to settle the whole account, checking all seventeen contexts against their sources. Fourteen didn't hold up.
+So every unsupported assumption that survives generation turns into a small debt, payable by whoever touches the detection next: the reviewer, the analyst triaging its alerts, or the responder who finds out after an incident that it never fired. I call that **verification debt**. A pipeline producing twenty to thirty-odd candidates a week accrues it faster than one person working Sundays can pay it down. Most editions took apart a handful of candidates in depth, and the rest went out carrying whatever the brief said about them. [Lost in Paraphrase](https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/) was the one week I tried to settle the whole account, checking all seventeen contexts against their sources. Fourteen didn't hold up.
 
 The debt also compounds in ways no single detection shows. A borrowed "high-fidelity" in a context sentence nudges severity up and makes the next reviewer less inclined to question the logic. Eight copies of one detection multiply the triage load without making any copy better. Throughput didn't eliminate the review problem. It pushed the review problem to the end of the line and made it bigger.
-
-### The reviewer is a failure domain too
-
-It would be convenient to finish with "and that's why you need a human in the loop." The `coalesce()` mistake won't let me.
-
-The wrong explanation appeared in Sins of the Grandfather, went into Two Things Called SharePoint's review ledger *as a correction*, and survived until a reviewer checked it against Microsoft's documentation for Lost in Paraphrase. I was the human in the loop the entire time. The error didn't get past the pipeline. It got past me, three editions running, partly because it was sitting in a ledger, and a ledger entry reads like something that's already been checked.
-
-That's the same failure the pipeline kept having: a claim inherits its credibility from where it appears rather than from its evidence. People aren't immune to that. We may be more prone to it, because we remember having reviewed something and stop reviewing it. The lesson isn't that human oversight is optional. It's that oversight needs what the detections need: evidence you can point to, a check you can repeat, and a record of what was actually verified versus what was assumed. A reviewer without a method is just another stage that can paraphrase.
 
 ### A generated query is not a detection
 
@@ -189,7 +179,7 @@ That's all the contracts are. The telemetry contract is the "does this table rec
 
 Two cautions, because this idea is easy to oversell. First, moving a check upstream doesn't retire the checks downstream. The contracts catch the failure classes you've already seen, and review is still how you find the next one. Second, not all of that Sunday review can become a rule. Deciding which detection deserves an analyst's time, noticing that eight queries are really one, and judging whether a technically faithful summary still misses the point all need someone to actually read the thing.
 
-You start by fixing the output, then you fix the check on the output, and eventually you realize the check belongs inside the generator. At that point it's an engineering problem, not a weekly column.
+You start by fixing the output, then you fix the check on the output (shift left), and eventually you realize the check belongs inside the generator. At that point it's an engineering problem, not a weekly column.
 
 ![Moving Judgment Upstream](/assets/img/LastLedger/Upstream.png)
 
@@ -202,7 +192,7 @@ You start by fixing the output, then you fix the check on the output, and eventu
 DevSecOpsDadAttack.com isn't being abandoned. It's a finished research project, and the lab notebook stays on the shelf.
 
 - **Stops:** the Daily Detection Engineering Brief and this weekly series. This is the final edition.
-- **Stops:** the daily Threat Intelligence Brief, in its current form. It was a proof of concept running on hardware I had lying around, and it served that purpose. If it comes back, it'll be on infrastructure that suits it better.
+- **Stops:** the daily Threat Intelligence Brief, in its current form. It was a proof of concept running on hardware I had lying around, and it served that purpose. If it comes back, it'll be on infrastructure that suits it better (like an azure container job).
 - **Stays:** the full archive. Every edition, and the briefs they were built from, remains published.
 - **Stays:** the [KQL Library](https://devsecopsdadattack.com/kql-library/). Over a hundred queries, analytics rules, and hunts, each with a note on when to reach for it. It isn't going anywhere.
 
@@ -212,11 +202,8 @@ DevSecOpsDadAttack.com isn't being abandoned. It's a finished research project, 
 
 Every edition published the changes made while drafting it, so the last edition gets one too. This one covers the series itself:
 
-- **A KQL claim went three editions without being checked.** The `coalesce()` explanation was wrong in [Sins of the Grandfather](https://devsecopsdadattack.com/2026-08-12-KQL-Detection-of-the-Week-Sins-of-the-Grandfather/), was repeated in [Two Things Called SharePoint](https://devsecopsdadattack.com/2026-11-12-KQL-Detection-of-the-Week-Two-Things-Called-SharePoint/) (inside a correction, no less), and wasn't caught until [Lost in Paraphrase](https://devsecopsdadattack.com/2026-12-01-KQL-Detection-of-the-Week-Lost-in-Paraphrase/). Once a claim appears in a ledger, it reads as already verified. That's the same trust problem the series kept finding in the pipeline, and the human reviewer had it too.
 - **Premises repeated.** At least one first draft turned out, after checking the archive, to be an earlier edition's argument in new clothes. Checking each new premise against the archive became part of the process for exactly that reason.
 - **The titles fell into a rut.** Four editions in a row were titled "The X Is Not the Y." Each title fit its edition, but four in a row is a formula. This one deliberately breaks it.
-- **The last edition oversold its own fix.** Lost in Paraphrase said the quote check's first rule would have caught all fourteen misquotes. That's only true if something checks that the cited passage actually supports the claim. A real quote attached to an unsupported conclusion is just a better-dressed misquote. A citation field isn't a verifier. It took writing the finale to notice the finale's predecessor made the very mistake it was about.
-- **This edition's first draft overcounted the pipeline.** It said the pipeline turned a morning's reading into "a dozen detections." The briefs usually carried three to five a day. Small, but it's a finale about checking numbers against the record, so it goes in.
 - **The pipeline wasn't the only thing that improved.** I wrote better KQL in December than in June, and a lot of that came from arguing with the briefs every week. The pipeline was the subject of the series, and it was also a very patient sparring partner.
 
 ![The Library Stays Open](/assets/img/LastLedger/TheLibrary.png)
@@ -227,7 +214,7 @@ Thank you for reading along, week after week. Writing in public every week made 
 
 The KQL Library stays open. Go run that population check.
 
-— Ian
+— DevSecOpsDad
 
 <br/>
 
