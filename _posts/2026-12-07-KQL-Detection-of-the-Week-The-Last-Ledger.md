@@ -13,7 +13,7 @@ tags:
 
 This is the last KQL Detection of the Week.
 
-No new attacks to cover this week, and no week-at-a-glance table. There's no pipeline output to audit, either. This edition explains what the series was, what it found, and why the right time to stop is the moment the findings stopped being about KQL. If you've been reading since June, thank you. You deserve an ending rather than an empty slot where the next post should be.
+No new attacks to cover this week, and no week-at-a-glance table. There's no pipeline output to audit, either. This edition explains what the series was, what it found, and why the right time to stop is when KQL stopped being the subject and became the vehicle. If you've been reading since June, thank you. You deserve an ending rather than an empty slot where the next post should be.
 
 The short version: the Daily Detection Engineering Brief pipeline is shutting down, and the weekly articles go with it. The archive stays up and so does the [KQL Library](https://devsecopsdadattack.com/kql-library/). The rest of this post explains why.
 
@@ -86,6 +86,8 @@ These failures had a different character from the first two stretches. They were
 Notice what the Common Thread sections started doing in that last stretch. They stopped ending with a better query and started ending with a **pipeline change**. October added a telemetry contract. November added a lineage contract. Two Things Called SharePoint added a disambiguation step. Lost in Paraphrase proposed a quote check. Every one of those is a fix to the generator, not to its output.
 
 The stretches aren't a rigid taxonomy. [The Field That Wasn't There](https://devsecopsdadattack.com/2026-08-26-KQL-Detection-of-the-Week-The-Field-That-Wasnt-There/) was already a telemetry problem in August, and Lost in Paraphrase still had plenty of ordinary KQL bugs in it, including a query that didn't compile. The three stretches describe where most of the findings landed each month, not clean boundaries between them.
+
+Look at the right-hand column of that table again. Almost none of it is about KQL. Rhythm over volume, absence as a signal, borrowed trust, whether a table records an event at all, whether a source said what the summary claims: those are detection engineering questions. KQL was how each edition got to them. A specific query is concrete enough to argue with, and arguing with a specific query is a lot more honest than talking about detection engineering in the abstract. Somewhere around August, the series stopped being about writing better KQL and started using KQL to ask what a detection needs before it deserves to be trusted. The name stayed the same. The subject didn't.
 
 That's the ladder. Each rung down got closer to the source of the errors. The problem goes deeper than this, into source quality, sensor design, and how you evaluate the model at all, but the pipeline is as far down as this experiment could reach.
 
